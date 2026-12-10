@@ -157,7 +157,7 @@ window.POLESTAR_FX = (function () {
         a: Math.random() * Math.PI * 2,
         d: 0.06 + Math.random() * 0.5,
         w: 0.7 + Math.random() * 1.6,
-        hue: Math.random() < 0.22 ? "#F0B86E" : "#CFE6FA"
+        hue: Math.random() < 0.22 ? "#F0B86E" : "#AAD2EC"
       });
     }
   }
