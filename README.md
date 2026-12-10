@@ -25,9 +25,12 @@ COMING SOON panel instead of arcs, or `status: "live"` once arcs exist.
 
 ## Adding a cover image
 
-Drop the file in `assets/` and set `cover: "assets/s1-cover.jpg"` on that season.
-Use a 3:2 image, roughly 1200×800, saved as JPG or WebP under ~250KB. Until then
-`coverColor` fills the space with a solid colour.
+Drop the file in `assets/` and set `cover: "assets/s1-cover.jpg"` on that season
+or arc. Use a 3:2 image, roughly 1200×800, saved as JPG or WebP under ~250KB.
+
+Leave `cover` as `null` and the cover falls back to the p-star mark centred on
+the `coverColor` plate. That is the placeholder for an announced season with no
+footage yet, or an arc you have not named or planned.
 
 ## Publishing
 

@@ -11,6 +11,12 @@
 
    status: "live"   -> card opens the arc view
            "soon"   -> card opens a COMING SOON panel
+
+   cover:  a path to an image, or null. Left null, the cover shows
+           the p-star mark on the coverColor plate instead. Works
+           the same for a season and for an arc, so an announced
+           season with no footage yet, or an arc you have not
+           planned out, both look deliberate rather than broken.
    ------------------------------------------------------------------ */
 
 const POLESTAR = {

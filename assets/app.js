@@ -41,7 +41,26 @@
     return wrap.firstElementChild;
   }
 
-  var ICON_CHEV = '<svg class="arc__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>';
+  /* Fills a cover that has no photo yet with the p-star mark, for
+     seasons that are announced but unshot and arcs not planned out. */
+  function fillCover(cover, src, cls) {
+    if (src) {
+      var img = el("img", cls);
+      img.src = src;
+      img.alt = "";
+      img.decoding = "async";
+      cover.appendChild(img);
+      return;
+    }
+    cover.classList.add("is-placeholder");
+    var mark = el("img", "cover__mark");
+    mark.src = "assets/logo.png";
+    mark.alt = "";
+    mark.decoding = "async";
+    cover.appendChild(mark);
+  }
+
+  var ICON_CHEV ='<svg class="arc__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>';
   var ICON_X    = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   var ICON_UP   = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 15l6-6 6 6"/></svg>';
 
@@ -102,13 +121,7 @@
     var cover = el("div", "card__cover");
     if (season.coverColor) cover.style.setProperty("--cover", season.coverColor);
 
-    if (season.cover) {
-      var img = el("img", "card__coverimg");
-      img.src = season.cover;
-      img.alt = "";
-      img.decoding = "async";
-      cover.appendChild(img);
-    }
+    fillCover(cover, season.cover, "card__coverimg");
 
     cover.appendChild(el("span", "card__num", "Season " + season.number));
     card.appendChild(cover);
@@ -145,14 +158,7 @@
     var cover = el("span", "arc__cover");
     if (arc.coverColor) cover.style.setProperty("--cover", arc.coverColor);
 
-    if (arc.cover) {
-      var img = el("img", "arc__coverimg");
-      img.src = arc.cover;
-      img.alt = "";
-      img.loading = "lazy";
-      img.decoding = "async";
-      cover.appendChild(img);
-    }
+    fillCover(cover, arc.cover, "arc__coverimg");
 
     var cap = el("span", "arc__caption");
     cap.appendChild(el("span", "arc__title", arc.title));

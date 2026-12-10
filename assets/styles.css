@@ -439,6 +439,29 @@ button { font: inherit; color: inherit; }
   object-fit: cover;
 }
 
+/* --- placeholder cover: the mark on the season's plate colour ---- */
+
+.card__cover.is-placeholder,
+.arc__cover.is-placeholder {
+  display: grid;
+  place-items: center;
+}
+
+.cover__mark {
+  width: 34%;
+  max-width: 104px;
+  height: auto;
+  opacity: .55;
+  filter: saturate(.7);
+  transform: translateY(-5%);   /* optical centring above the pill */
+}
+
+.arc__cover .cover__mark {
+  width: 28%;
+  max-width: 58px;
+  opacity: .5;
+}
+
 .card__num {
   position: absolute;
   bottom: var(--s4);
