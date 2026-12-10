@@ -379,16 +379,26 @@
 
     fillCover(cover, season.cover, "card__coverimg");
 
+    /* the number sits on the cover, knocked out of a dimmed copy of
+       the photo so the image shows through the glyph at full
+       brightness. With no photo there is nothing to knock out, so it
+       falls back to a solid numeral. */
+    var big = el("span", "card__big", String(season.number));
+    big.setAttribute("aria-hidden", "true");
+    if (season.cover) {
+      big.classList.add("is-knockout");
+      big.style.backgroundImage = "url(" + season.cover + ")";
+    }
+    cover.appendChild(big);
+
     card.appendChild(cover);
     card.addEventListener("click", function () { openSeason(season, card); });
 
     inner.appendChild(card);
 
-    /* the season number floats just below the card, travelling with
-       it and passing under the modal */
-    var tag = el("span", "card__num", String(season.number));
-    tag.setAttribute("aria-label", "Season " + season.number);
-    inner.appendChild(tag);
+    /* the pill floats just below the card, travelling with it and
+       passing under the modal */
+    inner.appendChild(el("span", "card__num", "Season " + season.number));
     pane.appendChild(inner);
 
     pane._field = FX.ascii(field, { seed: season.number * 2.4, speed: 0.8 });
