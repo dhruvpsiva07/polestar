@@ -340,7 +340,7 @@ button { font: inherit; color: inherit; }
   line-height: 1.15;
   letter-spacing: .04em;
   color: var(--accent);
-  opacity: .14;
+  opacity: .32;
   white-space: pre;
   pointer-events: none;
   user-select: none;
@@ -350,7 +350,7 @@ button { font: inherit; color: inherit; }
           mask-image: radial-gradient(130% 62% at 50% 50%, transparent 38%, #000 76%);
 }
 
-#section-s2 .ascii { color: var(--accent-2); opacity: .12; }
+#section-s2 .ascii { color: var(--accent-2); opacity: .27; }
 
 /* ---- position dots ---------------------------------------------- */
 
