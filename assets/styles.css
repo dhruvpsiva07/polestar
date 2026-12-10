@@ -313,8 +313,9 @@ button { font: inherit; color: inherit; }
 .pane--season {
   display: grid;
   place-items: center;
-  padding-left: var(--gutter);
-  padding-right: var(--gutter-r);
+  /* wider than the page gutter, to leave the dots their own margin */
+  padding-left: max(34px, calc(env(safe-area-inset-left, 0px) + 20px));
+  padding-right: max(34px, calc(env(safe-area-inset-right, 0px) + 20px));
   padding-block: var(--s5);
   touch-action: none;
 }
@@ -355,25 +356,31 @@ button { font: inherit; color: inherit; }
 
 .dots {
   position: absolute;
-  right: max(10px, env(safe-area-inset-right, 0px));
+  right: max(9px, calc(env(safe-area-inset-right, 0px) + 5px));
   top: 50%;
   transform: translateY(-50%);
   z-index: 10;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 15px;
   pointer-events: none;
 }
 
 .dots .dot {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: var(--line);
-  transition: background var(--t-base) var(--ease), transform var(--t-base) var(--ease);
+  background: rgba(238, 241, 247, .45);
+  transition: background var(--t-base) var(--ease),
+              transform var(--t-base) var(--ease),
+              box-shadow var(--t-base) var(--ease);
 }
 
-.dots .dot.is-on { background: var(--accent); transform: scale(1.5); }
+.dots .dot.is-on {
+  background: var(--accent);
+  transform: scale(1.55);
+  box-shadow: 0 0 10px rgba(116, 199, 245, .6);
+}
 
 /* ============================= CARD ============================= */
 
