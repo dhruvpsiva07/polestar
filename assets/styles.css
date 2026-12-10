@@ -93,28 +93,35 @@ button { font: inherit; color: inherit; }
 
 /* ============================ FRAME ============================= */
 
+/* The bars sit in front: near-solid, with a defined lit edge and a
+   shadow cast onto the stage, so everything else reads as further
+   back — including the film strip, which rolls under them. */
 .nav, .footwrap {
   position: fixed;
   left: 0;
   right: 0;
   z-index: 30;
-  background: rgba(10, 11, 16, .86);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(9, 10, 15, .95);
+  backdrop-filter: blur(18px) saturate(1.1);
+  -webkit-backdrop-filter: blur(18px) saturate(1.1);
 }
 
 .nav {
   top: 0;
   height: var(--bar-top);
   padding-top: env(safe-area-inset-top, 0px);
-  border-bottom: 1px solid var(--line-soft);
+  border-bottom: 1px solid rgba(255, 255, 255, .13);
+  box-shadow: 0 16px 30px -12px rgba(0, 0, 0, .95),
+              0 2px 0 0 rgba(0, 0, 0, .55);
 }
 
 .footwrap {
   bottom: 0;
   height: var(--bar-bottom);
   padding-bottom: env(safe-area-inset-bottom, 0px);
-  border-top: 1px solid var(--line-soft);
+  border-top: 1px solid rgba(255, 255, 255, .13);
+  box-shadow: 0 -16px 30px -12px rgba(0, 0, 0, .95),
+              0 -2px 0 0 rgba(0, 0, 0, .55);
 }
 
 /* the whole nav bar is one button: tap anywhere to return to the top */
@@ -213,6 +220,18 @@ button { font: inherit; color: inherit; }
 }
 
 .stage.is-fading { opacity: 0; }
+
+/* recessed lip under each bar — sits above the transition canvas too,
+   so the film strip passes behind the bars rather than over them */
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+  box-shadow: inset 0 16px 20px -16px rgba(0, 0, 0, .98),
+              inset 0 -16px 20px -16px rgba(0, 0, 0, .98);
+}
 
 /* transition canvas, above the panes while a move is running */
 .fx {
@@ -365,7 +384,7 @@ button { font: inherit; color: inherit; }
   line-height: 1.15;
   letter-spacing: .04em;
   color: var(--accent);
-  opacity: .32;
+  opacity: .62;
   white-space: pre;
   pointer-events: none;
   user-select: none;
@@ -375,7 +394,7 @@ button { font: inherit; color: inherit; }
           mask-image: radial-gradient(130% 62% at 50% 50%, transparent 38%, #000 76%);
 }
 
-#section-s2 .ascii { color: var(--accent-2); opacity: .27; }
+#section-s2 .ascii { color: var(--accent-2); opacity: .55; }
 
 /* ---- position dots ---------------------------------------------- */
 
