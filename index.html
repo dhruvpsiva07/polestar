@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="assets/styles.css?v=16">
+<link rel="stylesheet" href="assets/styles.css?v=17">
 </head>
 <body>
 
@@ -37,9 +37,24 @@
   <section class="pane pane--header is-active" id="section-header" aria-label="Intro">
     <div class="pane__inner">
       <div class="herobox">
-        <h1 class="hero__title">Polestar</h1>
-        <p class="hero__tagline" id="tagline"></p>
-        <p class="hero__stamp">Last updated <span id="lastUpdated"></span></p>
+        <h1 class="titleslot" id="titleSlot">
+          <span class="sr-only">Polestar</span>
+        </h1>
+
+        <!-- daily Top 3, built by app.js -->
+        <section class="rank" id="rank" aria-label="Today's top three"></section>
+
+        <div class="note">
+          <svg class="note__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="10.2"/>
+            <circle class="note__dot" cx="12" cy="7.2" r="1.45"/>
+            <path d="M10.6 11.2h1.9v5.6M10.3 16.8h4"/>
+          </svg>
+          <div class="note__lines">
+            <p class="note__line" id="noteFootnote"></p>
+            <p class="note__line">Last updated <span id="lastUpdated"></span></p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -83,8 +98,8 @@
   </div>
 </div>
 
-<script src="assets/data.js?v=16"></script>
-<script src="assets/fx.js?v=16"></script>
-<script src="assets/app.js?v=16"></script>
+<script src="assets/data.js?v=17"></script>
+<script src="assets/fx.js?v=17"></script>
+<script src="assets/app.js?v=17"></script>
 </body>
 </html>

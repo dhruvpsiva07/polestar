@@ -3,11 +3,24 @@
    This is the only file you need to edit to add episodes or seasons.
 
    Structure:
-     seasons[]  -> arcs[]  -> subArcs[]  -> episodes[]
+     seasons[] -> arcs[] -> subArcs[] -> episodes[]
 
    Episode numbering is automatic and continuous across the whole
-   season: arc 1 ending on ep 10 means arc 2 starts on ep 11.
+   season: arc 1 ending on ep 101 means arc 2 starts on ep 102.
    Just list the titles in order.
+
+   An episode is either a plain string, or an object when it needs
+   more than a title:
+
+     "Tampala"
+     { t: "HackATL Day 0", d: "What the day was about", m: "hackatl" }
+
+       t  title
+       d  description, shown when the title is tapped.
+          Falls back to "Description" while unwritten.
+       m  mini-arc id. Episodes that sit next to each other and share
+          an id get a dashed neon outline inside the sub-arc. The id
+          is never shown, it only groups them.
 
    status: "live"   -> card opens the arc view
            "soon"   -> card opens a COMING SOON panel
@@ -17,14 +30,60 @@
            the same for a season and for an arc, so an announced
            season with no footage yet, or an arc you have not
            planned out, both look deliberate rather than broken.
+
+   rankings.categories: the pool the daily Top 3 draws from. Each
+           category lists episode titles, exactly as spelled above.
+           Give a category more than three and it will show a
+           different three on different days. One category, three
+           episodes and an order are picked per day from the date
+           itself, so everyone sees the same ranking all day and a
+           new one at midnight.
    ------------------------------------------------------------------ */
 
 const POLESTAR = {
   site: {
-    tagline: "A vlog series about building a life worth filming.",
     instagram: "https://www.instagram.com/polestar.vlogs/",
     instagramHandle: "@polestar.vlogs",
-    lastUpdated: "December 2026"
+    lastUpdated: "December 2026",
+    /* set to an image path once the Polestar title art exists */
+    titleImage: null
+  },
+
+  rankings: {
+    footnote: "Shiro's Opinions",
+    /* EXAMPLES — replace with your own categories */
+    categories: [
+      {
+        title: "Best Cameos",
+        episodes: [
+          "DAY 87 -",
+          "DAY 54 -",
+          "Tampala",
+          "Welcome Week",
+          "HackATL Day 2"
+        ]
+      },
+      {
+        title: "Best Summer Moments",
+        episodes: [
+          "Beginning of Summer",
+          "Summer in Athens",
+          "A Dusty Summer",
+          "gp.k22",
+          "Tampala"
+        ]
+      },
+      {
+        title: "Best Georgia Tech Moments",
+        episodes: [
+          "Welcome Week",
+          "FWOC",
+          "SWOC",
+          "DITL of a MetU Student",
+          "Pre-Finals Happiness"
+        ]
+      }
+    ]
   },
 
   seasons: [
@@ -46,21 +105,112 @@ const POLESTAR = {
             {
               title: "The Countdown",
               episodes: [
-                "Day 100",
-                "Day 92 — Nothing Happens",
-                "Day 85 — The Long Way Home",
-                "Day 74 — Rooftop",
-                "Day 61 — Everyone Is Busy",
-                "Day 50 — Halfway"
+                "DAY 100 -",
+                "DAY 99 -",
+                "DAY 98 -",
+                "DAY 97 -",
+                "DAY 96 -",
+                "DAY 95 -",
+                "DAY 94 -",
+                "DAY 93 -",
+                "DAY 92 -",
+                "DAY 91 -",
+                "DAY 90 -",
+                "DAY 89 -",
+                "DAY 88 -",
+                "DAY 87 -",
+                "DAY 86 -",
+                "DAY 85 -",
+                "DAY 84 -",
+                "DAY 83 -",
+                "DAY 82 -",
+                "DAY 81 -",
+                "DAY 80 -",
+                "DAY 79 -",
+                "DAY 78 -",
+                "DAY 77 -",
+                "DAY 76 -",
+                "DAY 75 -",
+                "DAY 74 -",
+                "DAY 73 -",
+                "DAY 72 -",
+                "DAY 71 -",
+                "DAY 70 -",
+                "DAY 69 -",
+                "DAY 68 -",
+                "DAY 67 -",
+                "DAY 66 -",
+                "DAY 65 -",
+                "DAY 64 -",
+                "DAY 63 -",
+                "DAY 62 -",
+                "DAY 61 -",
+                "DAY 60 -",
+                "DAY 59 -",
+                "DAY 58 -",
+                "DAY 57 -",
+                "DAY 56 -",
+                "DAY 55 -",
+                "DAY 54 -",
+                "DAY 53 -",
+                "DAY 52 -",
+                "DAY 51 -",
+                "DAY 50 -",
+                "DAY 49 -",
+                "DAY 48 -",
+                "DAY 47 -",
+                "DAY 46 -",
+                "DAY 45 -",
+                "DAY 44 -",
+                "DAY 43 -",
+                "DAY 42 -",
+                "DAY 41 -",
+                "DAY 40 -",
+                "DAY 39 -",
+                "DAY 38 -",
+                "DAY 37 -",
+                "DAY 36 -",
+                "DAY 35 -",
+                "DAY 34 -",
+                "DAY 33 -",
+                "DAY 32 -",
+                "DAY 31 -",
+                "DAY 30 -",
+                "DAY 29 -",
+                "DAY 28 -",
+                "DAY 27 -",
+                "DAY 26 -",
+                "DAY 25 -",
+                "DAY 24 -",
+                "DAY 23 -",
+                "DAY 22 -",
+                "DAY 21 -",
+                "DAY 20 -",
+                "DAY 19 -",
+                "DAY 18 -",
+                "DAY 17 -",
+                "DAY 16 -",
+                "DAY 15 -",
+                "DAY 14 -",
+                "DAY 13 -",
+                "DAY 12 -",
+                "DAY 11 -",
+                "DAY 10 -",
+                "DAY 9 -",
+                "DAY 8 -",
+                "DAY 7 -",
+                "DAY 6 -",
+                "DAY 5 -",
+                "DAY 4 -",
+                "DAY 3 -",
+                "DAY 2 -",
+                "DAY 1 -"
               ]
             },
             {
-              title: "Final Days",
+              title: "Graduation",
               episodes: [
-                "Day 30 — Last Normal Week",
-                "Day 14 — Packing Up",
-                "Day 3 — Rehearsal",
-                "Day 0 — Graduation"
+                "GRADUATION"
               ]
             }
           ]
@@ -73,19 +223,23 @@ const POLESTAR = {
             {
               title: "Summer",
               episodes: [
-                "First Week Home",
-                "Shiro Gets a Camera Day",
-                "Nothing To Do in July",
-                "Last Night Before Atlanta"
+                { t: "Beginning of Summer", m: "summer" },
+                { t: "Summer in Athens", m: "summer" },
+                { t: "A Dusty Summer", m: "summer" },
+                "gp.k22",
+                "Tampala"
               ]
             },
             {
               title: "Fall",
               episodes: [
-                "Move-In",
-                "Midterms Hit",
-                "The Rapper on the Side of the Road",
-                "Thanksgiving Break"
+                "Welcome Week",
+                "FWOC",
+                "SWOC",
+                "DITL of a MetU Student",
+                { t: "HackATL Day 0", m: "hackatl" },
+                { t: "HackATL Day 2", m: "hackatl" },
+                "Pre-Finals Happiness"
               ]
             }
           ]
@@ -100,7 +254,6 @@ const POLESTAR = {
       years: "2027",
       blurb: "Daily vlogs. A solo arc.",
       status: "soon",
-      /* the line under COMING SOON in the season 2 modal */
       soonNote: "JANUARY 2027",
       cover: null,
       coverColor: "#3E2B4F",
