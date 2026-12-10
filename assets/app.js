@@ -95,7 +95,6 @@
     cover.appendChild(mark);
   }
 
-  var ICON_CHEV ='<svg class="arc__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>';
   var ICON_X    = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
   var ICON_STAR    = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4-5.8-3-5.8 3 1.1-6.4L2.6 9.4l6.5-.9z"/></svg>';
@@ -346,9 +345,6 @@
       footStamp.textContent = "Last Updated " + s.lastUpdated;
     }
 
-    var handle = document.getElementById("footHandle");
-    if (handle && s.instagramHandle) handle.textContent = s.instagramHandle;
-
     if (s.instagram) {
       [].forEach.call(document.querySelectorAll('a[href*="instagram.com"]'), function (a) {
         a.href = s.instagram;
@@ -383,11 +379,16 @@
 
     fillCover(cover, season.cover, "card__coverimg");
 
-    cover.appendChild(el("span", "card__num", "Season " + season.number));
     card.appendChild(cover);
     card.addEventListener("click", function () { openSeason(season, card); });
 
     inner.appendChild(card);
+
+    /* the season number floats just below the card, travelling with
+       it and passing under the modal */
+    var tag = el("span", "card__num", String(season.number));
+    tag.setAttribute("aria-label", "Season " + season.number);
+    inner.appendChild(tag);
     pane.appendChild(inner);
 
     pane._field = FX.ascii(field, { seed: season.number * 2.4, speed: 0.8 });
@@ -423,9 +424,8 @@
     var cap = el("span", "arc__caption");
     cap.appendChild(el("span", "arc__title", arc.title));
 
-    var count = el("span", "arc__count", total + (total === 1 ? " ep" : " eps"));
-    count.appendChild(svg(ICON_CHEV));
-    cap.appendChild(count);
+    cap.appendChild(el("span", "arc__count",
+      total + (total === 1 ? " episode" : " episodes")));
     cover.appendChild(cap);
 
     /* top-centre close pill. A span, not a button — it sits inside

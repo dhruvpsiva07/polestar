@@ -7,6 +7,14 @@
    Committed single (dark) theme.
    ================================================================== */
 
+@font-face {
+  font-family: "Spikes";
+  src: url("fonts/Spikes-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   /* colour */
   --bg:        #0A0B10;
@@ -30,6 +38,7 @@
   --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
   --body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --spikes: "Spikes", "Bricolage Grotesque", Georgia, serif;
 
   /* spacing scale */
   --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px;
@@ -628,23 +637,22 @@ button { font: inherit; color: inherit; }
 
 .card__num {
   position: absolute;
-  bottom: var(--s4);
+  top: calc(100% + 10px);
   left: 50%;
   transform: translateX(-50%);
   z-index: 2;
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: 11px;
-  letter-spacing: .18em;
-  text-transform: uppercase;
+  font-family: var(--spikes);
+  font-weight: 400;
+  font-size: 46px;
+  line-height: 1;
   color: #0A0B10;
   background: var(--accent);
   border: 1px solid rgba(255, 255, 255, .22);
-  padding: 5px 11px;
+  padding: 2px 22px 8px;
   border-radius: 999px;
   white-space: nowrap;
-  box-shadow: 0 6px 16px -4px rgba(0, 0, 0, .8),
-              0 0 18px -2px rgba(170, 210, 236, .45);
+  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, .85),
+              0 0 22px -3px rgba(170, 210, 236, .5);
 }
 
 /* ============================= MODAL ============================= */
@@ -800,11 +808,10 @@ button { font: inherit; color: inherit; }
   display: flex;
   flex-direction: column;
   gap: var(--s4);
-  align-items: flex-start;
 }
 
 .arc {
-  width: clamp(172px, 62%, 260px);
+  width: 100%;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
@@ -812,7 +819,7 @@ button { font: inherit; color: inherit; }
   transition: width var(--t-large) var(--ease), border-color var(--t-base) var(--ease);
 }
 
-.arc.is-open { width: 100%; border-color: var(--accent); }
+.arc.is-open { border-color: var(--accent); }
 
 .arc__head {
   display: block;
@@ -825,11 +832,12 @@ button { font: inherit; color: inherit; }
   -webkit-tap-highlight-color: transparent;
 }
 
-/* height stays constant so only the width animates */
+/* a square the full width of the modal content column */
 .arc__cover {
   position: relative;
   display: block;
-  height: 136px;
+  aspect-ratio: 1 / 1;
+  width: 100%;
   background: var(--cover, var(--surface-2));
   overflow: hidden;
   transition: filter var(--t-micro) var(--ease);
@@ -848,12 +856,12 @@ button { font: inherit; color: inherit; }
   inset: 0;
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: flex-end;
+  text-align: center;
   gap: 2px;
-  padding: var(--s3) var(--s4);
-  background:
-    linear-gradient(to right, rgba(6, 7, 11, .62) 0%, rgba(6, 7, 11, .12) 58%, rgba(6, 7, 11, 0) 100%),
-    linear-gradient(to top, rgba(6, 7, 11, .9) 0%, rgba(6, 7, 11, .45) 44%, rgba(6, 7, 11, .05) 80%);
+  padding: var(--s4) var(--s4) var(--s5);
+  background: linear-gradient(to top, rgba(6, 7, 11, .92) 0%, rgba(6, 7, 11, .5) 30%, rgba(6, 7, 11, 0) 62%);
 }
 
 /* top-centre close pill — appears only while the arc is open */
@@ -913,15 +921,6 @@ button { font: inherit; color: inherit; }
   gap: 6px;
   text-shadow: 0 1px 8px rgba(0, 0, 0, .5);
 }
-
-.arc__chev {
-  width: 14px; height: 14px;
-  fill: none; stroke: var(--accent); stroke-width: 2.2;
-  stroke-linecap: round; stroke-linejoin: round;
-  transition: transform var(--t-base) var(--ease);
-}
-
-.arc.is-open .arc__chev { transform: rotate(180deg); }
 
 .arc__wrap {
   display: grid;
@@ -1211,7 +1210,6 @@ button { font: inherit; color: inherit; }
     transition: transform 380ms cubic-bezier(.16, .84, .34, 1), opacity 240ms ease;
   }
   .modal__bar::before { display: none; }
-  .arc { width: clamp(200px, 44%, 280px); }
   .foot__note { font-size: 11px; }
 }
 
