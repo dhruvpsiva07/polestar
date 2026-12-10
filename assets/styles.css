@@ -122,7 +122,9 @@ body::before {
   border-bottom: 1px solid var(--line-soft);
 }
 
+/* the entire bar is one button: tap anywhere to go back to top */
 .nav__inner {
+  width: 100%;
   max-width: var(--maxw);
   margin: 0 auto;
   min-height: var(--navh);
@@ -130,68 +132,34 @@ body::before {
   padding-right: var(--gutter-r);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--s4);
+  justify-content: flex-start;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background var(--t-micro) var(--ease);
 }
 
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s2);
-  text-decoration: none;
-  color: var(--fg);
-  min-height: 44px;
-  padding-right: var(--s2);
-}
+.nav__inner:active { background: rgba(255, 255, 255, .045); }
 
 .brand__mark {
-  width: 20px;
-  height: 20px;
+  width: 32px;
+  height: 32px;
   flex: 0 0 auto;
-  fill: var(--accent);
+  display: block;
+  transition: transform var(--t-base) var(--ease);
 }
 
-.brand__word {
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: 15px;
-  letter-spacing: .14em;
-}
+.nav__inner:active .brand__mark { transform: scale(.92); }
 
-.nav__links {
-  display: flex;
-  align-items: center;
-  gap: var(--s1);
-}
-
-.nav__links a {
-  color: var(--muted);
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 500;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  padding: 0 var(--s3);
-  border-radius: var(--r-sm);
-  transition: color var(--t-micro) var(--ease), background var(--t-micro) var(--ease);
-}
-
-.nav__links a:active { background: var(--surface); color: var(--fg); }
-
-.nav__ig {
-  min-width: 44px;
-  justify-content: center;
-}
-
-.nav__ig svg, .foot__ig svg {
+.foot__ig svg {
   width: 20px;
   height: 20px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.7;
 }
-.nav__ig svg .dot, .foot__ig svg .dot { fill: currentColor; stroke: none; }
+.foot__ig svg .dot { fill: currentColor; stroke: none; }
 
 /* ============================== HERO ============================= */
 
@@ -228,42 +196,16 @@ body::before {
 
 /* ============================ SEASONS ============================ */
 
-.seasons {
+/* one <section> per season */
+.season {
   max-width: var(--maxw);
   margin: 0 auto;
   padding-left: var(--gutter);
   padding-right: var(--gutter-r);
-  padding-block: 0 var(--s9);
+  padding-block: 0 var(--s5);
 }
 
-.sectionhead {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--s4);
-  padding-bottom: var(--s4);
-  border-bottom: 1px solid var(--line-soft);
-  margin-bottom: var(--s5);
-}
-
-.sectionhead h2 {
-  font-size: 13px;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  font-weight: 700;
-  color: var(--fg);
-}
-
-.sectionhead__hint {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.seasons__list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s5);
-}
+.season:last-of-type { padding-bottom: var(--s9); }
 
 /* ---------------------------- card ------------------------------ */
 
@@ -291,13 +233,6 @@ body::before {
   background: var(--cover, var(--surface-2));
 }
 
-.card__cover::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(8, 9, 14, .92) 0%, rgba(8, 9, 14, .35) 45%, rgba(8, 9, 14, 0) 72%);
-}
-
 .card__coverimg {
   width: 100%;
   height: 100%;
@@ -323,66 +258,10 @@ body::before {
   border-radius: 999px;
 }
 
-.card__caption {
-  position: absolute;
-  z-index: 2;
-  left: var(--s5);
-  right: var(--s5);
-  bottom: var(--s5);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.card__title {
-  font-size: clamp(26px, 8vw, 36px);
-  font-weight: 800;
-  letter-spacing: -.02em;
-}
-
-.card__blurb {
-  color: #C3CBDD;
-  font-size: 14px;
-  line-height: 1.45;
-}
-
+/* the card half: a plain band, no text by design */
 .card__meta {
-  display: flex;
-  align-items: center;
-  gap: var(--s3);
-  padding: var(--s4) var(--s5);
+  height: 56px;
   border-top: 1px solid var(--line-soft);
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.card__meta .sep {
-  width: 3px; height: 3px; border-radius: 50%;
-  background: var(--line);
-  flex: 0 0 auto;
-}
-
-.card__cta {
-  margin-left: auto;
-  color: var(--accent);
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.card__cta svg {
-  width: 14px; height: 14px;
-  fill: none; stroke: currentColor; stroke-width: 2.2;
-  stroke-linecap: round; stroke-linejoin: round;
-}
-
-.tag-soon {
-  color: var(--accent-2);
-  font-weight: 600;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  font-size: 11px;
 }
 
 /* ============================= MODAL ============================= */
@@ -803,7 +682,7 @@ body::before {
 
 @media (hover: hover) and (pointer: fine) {
   .card:hover { border-color: var(--accent); transform: translateY(-2px); }
-  .nav__links a:hover { color: var(--fg); }
+  .nav__inner:hover { background: rgba(255, 255, 255, .03); }
   .arc__head:hover { background: var(--surface-2); }
   .arc__foot:hover { background: var(--surface-2); color: var(--fg); }
   .foot__ig:hover { color: var(--accent); }

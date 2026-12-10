@@ -9,7 +9,7 @@
 
   var data = window.POLESTAR || POLESTAR;
 
-  var seasonList = document.getElementById("seasonList");
+  var seasonSlot = document.getElementById("seasonSlot");
   var modal      = document.getElementById("modal");
   var sheet      = modal.querySelector(".modal__sheet");
   var modalBody  = document.getElementById("modalBody");
@@ -35,7 +35,6 @@
     return wrap.firstElementChild;
   }
 
-  var ICON_ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   var ICON_CHEV  = '<svg class="arc__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>';
   var ICON_UP    = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 15l6-6 6 6"/></svg>';
 
@@ -44,12 +43,6 @@
     (arc.subArcs || []).forEach(function (sa) {
       n += (sa.episodes || []).length;
     });
-    return n;
-  }
-
-  function countSeasonEpisodes(season) {
-    var n = 0;
-    (season.arcs || []).forEach(function (arc) { n += countEpisodes(arc); });
     return n;
   }
 
@@ -79,13 +72,20 @@
   /* season cards                                                   */
   /* ------------------------------------------------------------- */
 
-  function buildCard(season) {
+  /* Each season is its own <section>, so sections run:
+     #section-header, #section-s1, #section-s2, …, #section-footer */
+  function buildSeasonSection(season) {
+    var sec = el("section", "season");
+    sec.id = "section-" + season.id;
+    sec.setAttribute("aria-label", "Season " + season.number);
+
     var card = el("button", "card");
     card.type = "button";
     card.setAttribute("aria-haspopup", "dialog");
+    card.setAttribute("aria-label", "Open season " + season.number);
     card.dataset.season = season.id;
 
-    /* cover */
+    /* cover: the image half of the card */
     var cover = el("div", "card__cover");
     if (season.coverColor) cover.style.setProperty("--cover", season.coverColor);
 
@@ -99,42 +99,29 @@
     }
 
     cover.appendChild(el("span", "card__num", "Season " + season.number));
-
-    var cap = el("div", "card__caption");
-    cap.appendChild(el("h3", "card__title", season.title));
-    if (season.blurb) cap.appendChild(el("p", "card__blurb", season.blurb));
-    cover.appendChild(cap);
-
     card.appendChild(cover);
 
-    /* meta row */
-    var meta = el("div", "card__meta");
-    var soon = season.status === "soon";
-
-    if (soon) {
-      meta.appendChild(el("span", "tag-soon", "Coming soon"));
-    } else {
-      meta.appendChild(el("span", null, (season.arcs || []).length + " arcs"));
-      meta.appendChild(el("span", "sep"));
-      meta.appendChild(el("span", null, countSeasonEpisodes(season) + " episodes"));
-    }
-    meta.appendChild(el("span", "sep"));
-    meta.appendChild(el("span", null, season.years));
-
-    var cta = el("span", "card__cta", soon ? "Preview" : "Open");
-    cta.appendChild(svg(ICON_ARROW));
-    meta.appendChild(cta);
-
-    card.appendChild(meta);
+    /* the card half: kept as a band, deliberately without text */
+    card.appendChild(el("div", "card__meta"));
 
     card.addEventListener("click", function () { openSeason(season, card); });
-    return card;
+
+    sec.appendChild(card);
+    return sec;
   }
 
   function renderSeasons() {
-    seasonList.textContent = "";
+    seasonSlot.textContent = "";
     (data.seasons || []).forEach(function (season) {
-      seasonList.appendChild(buildCard(season));
+      seasonSlot.appendChild(buildSeasonSection(season));
+    });
+  }
+
+  /* back to top — the whole nav bar */
+  var navTop = document.getElementById("navTop");
+  if (navTop) {
+    navTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: prefersReduced() ? "auto" : "smooth" });
     });
   }
 
