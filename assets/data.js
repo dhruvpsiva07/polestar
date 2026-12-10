@@ -94,6 +94,8 @@ const POLESTAR = {
       years: "2027",
       blurb: "Daily vlogs. A solo arc.",
       status: "soon",
+      /* the line under COMING SOON in the season 2 modal */
+      soonNote: "JANUARY 2027",
       cover: null,
       coverColor: "#3E2B4F",
       arcs: []

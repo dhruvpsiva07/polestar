@@ -1,20 +1,26 @@
 /* ==================================================================
    POLESTAR — interactions
-   Renders season cards from assets/data.js, opens a season into a
-   modal sheet of arcs, and runs the one-open-at-a-time arc accordion.
+
+   The page does not scroll. Nav and footer are fixed bars of equal
+   height; between them is a stage holding one pane per section.
+   Moving between panes takes deliberate input (an accumulated wheel
+   delta or a real swipe), is locked while a transition runs, and is
+   covered by a themed effect from fx.js.
    ================================================================== */
 
 (function () {
   "use strict";
 
   var data = window.POLESTAR || POLESTAR;
+  var FX = window.POLESTAR_FX;
 
+  var stage      = document.getElementById("stage");
   var seasonSlot = document.getElementById("seasonSlot");
+  var dotsEl     = document.getElementById("dots");
   var modal      = document.getElementById("modal");
   var sheet      = modal.querySelector(".modal__sheet");
   var modalBody  = document.getElementById("modalBody");
   var modalTitle = document.getElementById("modalTitle");
-  var modalKick  = document.getElementById("modalKicker");
 
   var lastFocused = null;
 
@@ -35,15 +41,17 @@
     return wrap.firstElementChild;
   }
 
-  var ICON_CHEV  = '<svg class="arc__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>';
-  var ICON_X     = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-  var ICON_UP    = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 15l6-6 6 6"/></svg>';
+  var ICON_CHEV = '<svg class="arc__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>';
+  var ICON_X    = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  var ICON_UP   = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 15l6-6 6 6"/></svg>';
+
+  function prefersReduced() {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
 
   function countEpisodes(arc) {
     var n = 0;
-    (arc.subArcs || []).forEach(function (sa) {
-      n += (sa.episodes || []).length;
-    });
+    (arc.subArcs || []).forEach(function (sa) { n += (sa.episodes || []).length; });
     return n;
   }
 
@@ -70,15 +78,20 @@
   }
 
   /* ------------------------------------------------------------- */
-  /* season cards                                                   */
+  /* season panes — display logic B                                 */
   /* ------------------------------------------------------------- */
 
-  /* Each season is its own <section>, so sections run:
-     #section-header, #section-s1, #section-s2, …, #section-footer */
-  function buildSeasonSection(season) {
-    var sec = el("section", "season");
-    sec.id = "section-" + season.id;
-    sec.setAttribute("aria-label", "Season " + season.number);
+  function buildSeasonPane(season) {
+    var pane = el("section", "pane pane--season");
+    pane.id = "section-" + season.id;
+    pane.setAttribute("aria-label", "Season " + season.number);
+
+    /* ambient field filling the space around the card */
+    var field = el("pre", "ascii");
+    field.setAttribute("aria-hidden", "true");
+    pane.appendChild(field);
+
+    var inner = el("div", "pane__inner");
 
     var card = el("button", "card");
     card.type = "button";
@@ -86,7 +99,6 @@
     card.setAttribute("aria-label", "Open season " + season.number);
     card.dataset.season = season.id;
 
-    /* cover: the image half of the card */
     var cover = el("div", "card__cover");
     if (season.coverColor) cover.style.setProperty("--cover", season.coverColor);
 
@@ -94,32 +106,25 @@
       var img = el("img", "card__coverimg");
       img.src = season.cover;
       img.alt = "";
-      img.loading = "lazy";
       img.decoding = "async";
       cover.appendChild(img);
     }
 
     cover.appendChild(el("span", "card__num", "Season " + season.number));
     card.appendChild(cover);
-
     card.addEventListener("click", function () { openSeason(season, card); });
 
-    sec.appendChild(card);
-    return sec;
+    inner.appendChild(card);
+    pane.appendChild(inner);
+
+    pane._field = FX.ascii(field, { seed: season.number * 2.4, speed: 0.8 });
+    return pane;
   }
 
   function renderSeasons() {
     seasonSlot.textContent = "";
     (data.seasons || []).forEach(function (season) {
-      seasonSlot.appendChild(buildSeasonSection(season));
-    });
-  }
-
-  /* back to top — the whole nav bar */
-  var navTop = document.getElementById("navTop");
-  if (navTop) {
-    navTop.addEventListener("click", function () {
-      window.scrollTo({ top: 0, behavior: prefersReduced() ? "auto" : "smooth" });
+      seasonSlot.appendChild(buildSeasonPane(season));
     });
   }
 
@@ -133,7 +138,6 @@
 
     var total = countEpisodes(arc);
 
-    /* --- top boundary: the image card. Opens, and closes when open */
     var head = el("button", "arc__head");
     head.type = "button";
     head.setAttribute("aria-expanded", "false");
@@ -156,12 +160,10 @@
     var count = el("span", "arc__count", total + (total === 1 ? " ep" : " eps"));
     count.appendChild(svg(ICON_CHEV));
     cap.appendChild(count);
-
     cover.appendChild(cap);
 
-    /* top-centre close pill, only visible once the arc is open.
-       A span, not a button — it sits inside the head button, which
-       already toggles, and nesting buttons is invalid. */
+    /* top-centre close pill. A span, not a button — it sits inside
+       the head button, which already toggles. */
     var pill = el("span", "arc__closepill");
     pill.setAttribute("aria-hidden", "true");
     pill.appendChild(svg(ICON_X));
@@ -171,7 +173,6 @@
     head.appendChild(cover);
     box.appendChild(head);
 
-    /* --- animated body ------------------------------------------ */
     var wrap  = el("div", "arc__wrap");
     var inner = el("div", "arc__inner");
     var pad   = el("div", "arc__pad");
@@ -197,7 +198,6 @@
     wrap.appendChild(inner);
     box.appendChild(wrap);
 
-    /* --- bottom boundary: closes -------------------------------- */
     var foot = el("button", "arc__foot");
     foot.type = "button";
     foot.setAttribute("aria-label", "Close " + arc.title);
@@ -214,10 +214,6 @@
     return { node: box, next: n };
   }
 
-  function prefersReduced() {
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  }
-
   function closeArc(box) {
     box.classList.remove("is-open");
     box.querySelector(".arc__head").setAttribute("aria-expanded", "false");
@@ -225,10 +221,7 @@
 
   function toggleArc(box) {
     var willOpen = !box.classList.contains("is-open");
-
-    /* one open at a time */
     [].forEach.call(modalBody.querySelectorAll(".arc.is-open"), closeArc);
-
     if (willOpen) {
       box.classList.add("is-open");
       box.querySelector(".arc__head").setAttribute("aria-expanded", "true");
@@ -242,14 +235,13 @@
   function buildSoon(season) {
     var panel = el("div", "soon");
     panel.appendChild(el("p", "soon__title", "COMING SOON"));
-    panel.appendChild(el("p", "soon__sub", season.blurb || "Arcs and episodes land here once the season starts."));
+    panel.appendChild(el("p", "soon__sub", season.soonNote || "JANUARY 2027"));
     return panel;
   }
 
   function openSeason(season, trigger) {
     lastFocused = trigger || document.activeElement;
 
-    modalKick.textContent = "Season " + season.number + " · " + season.years;
     modalTitle.textContent = season.title;
     modalBody.textContent = "";
     modalBody.scrollTop = 0;
@@ -268,8 +260,6 @@
     }
 
     modal.hidden = false;
-    document.body.classList.add("is-locked");
-    /* next frame so the transition runs */
     requestAnimationFrame(function () {
       requestAnimationFrame(function () { modal.classList.add("is-open"); });
     });
@@ -281,7 +271,6 @@
   function closeModal() {
     if (modal.hidden) return;
     modal.classList.remove("is-open");
-    document.body.classList.remove("is-locked");
 
     var done = function () {
       modal.hidden = true;
@@ -307,7 +296,6 @@
     if (e.key === "Escape" && !modal.hidden) closeModal();
   });
 
-  /* keep tab focus inside the sheet while it is open */
   document.addEventListener("focusin", function (e) {
     if (modal.hidden) return;
     if (!sheet.contains(e.target)) {
@@ -317,7 +305,176 @@
   });
 
   /* ------------------------------------------------------------- */
+  /* the pager                                                      */
+  /* ------------------------------------------------------------- */
+
+  var panes = [];
+  var index = 0;
+  var locked = false;
+
+  function collectPanes() {
+    panes = [].slice.call(stage.querySelectorAll(".pane"));
+  }
+
+  /* which effect covers a given boundary */
+  function effectFor(from, to) {
+    var lo = Math.min(from, to);
+    return lo === 0 ? "film" : "warp";
+  }
+
+  function buildDots() {
+    dotsEl.textContent = "";
+    panes.forEach(function (_, i) {
+      var d = el("span", "dot" + (i === index ? " is-on" : ""));
+      dotsEl.appendChild(d);
+    });
+  }
+
+  function syncDots() {
+    [].forEach.call(dotsEl.children, function (d, i) {
+      d.classList.toggle("is-on", i === index);
+    });
+  }
+
+  function activate(i, dir) {
+    panes.forEach(function (p, j) {
+      var on = j === i;
+      p.classList.toggle("is-active", on);
+      if (p._field) { on ? p._field.start() : p._field.stop(); }
+    });
+
+    var pane = panes[i];
+    pane.classList.remove("is-in-up", "is-in-down");
+    /* force reflow so the entry animation replays */
+    void pane.offsetWidth;
+    if (dir) pane.classList.add(dir > 0 ? "is-in-down" : "is-in-up");
+
+    index = i;
+    syncDots();
+  }
+
+  function go(to, instant) {
+    if (locked) return;
+    to = Math.max(0, Math.min(panes.length - 1, to));
+    if (to === index) return;
+
+    var dir = to > index ? 1 : -1;
+    locked = true;
+
+    if (instant || prefersReduced()) {
+      stage.classList.add("is-fading");
+      setTimeout(function () {
+        activate(to, 0);
+        stage.classList.remove("is-fading");
+        locked = false;
+      }, prefersReduced() ? 0 : 220);
+      return;
+    }
+
+    FX.transition(effectFor(index, to), dir, function () {
+      activate(to, dir);
+    }).then(function () {
+      locked = false;
+    });
+  }
+
+  /* --- is the header pane mid-scroll? ---------------------------- */
+
+  function headerAtEdge(dir) {
+    var pane = panes[index];
+    if (!pane || !pane.classList.contains("pane--header")) return true;
+    if (pane.scrollHeight <= pane.clientHeight + 1) return true;
+    return dir > 0
+      ? pane.scrollTop + pane.clientHeight >= pane.scrollHeight - 1
+      : pane.scrollTop <= 1;
+  }
+
+  /* --- wheel: needs accumulated intent, not a nudge -------------- */
+
+  var WHEEL_THRESHOLD = 140;
+  var accum = 0;
+  var accumAt = 0;
+
+  stage.addEventListener("wheel", function (e) {
+    if (!modal.hidden) return;
+
+    var dir = e.deltaY > 0 ? 1 : -1;
+    if (!headerAtEdge(dir)) return;        /* let the header scroll first */
+
+    e.preventDefault();
+    if (locked) return;
+
+    var now = performance.now();
+    if (now - accumAt > 220) accum = 0;    /* decay between gestures */
+    accumAt = now;
+    accum += e.deltaY;
+
+    if (Math.abs(accum) >= WHEEL_THRESHOLD) {
+      go(index + (accum > 0 ? 1 : -1));
+      accum = 0;
+    }
+  }, { passive: false });
+
+  /* --- touch: needs a real swipe --------------------------------- */
+
+  var SWIPE_THRESHOLD = 64;
+  var touchY = null;
+  var touchT = 0;
+
+  stage.addEventListener("touchstart", function (e) {
+    if (!modal.hidden || e.touches.length !== 1) { touchY = null; return; }
+    touchY = e.touches[0].clientY;
+    touchT = performance.now();
+  }, { passive: true });
+
+  stage.addEventListener("touchmove", function (e) {
+    if (touchY === null || locked) return;
+    var dy = touchY - e.touches[0].clientY;
+    var dir = dy > 0 ? 1 : -1;
+    if (!headerAtEdge(dir)) return;
+
+    if (Math.abs(dy) >= SWIPE_THRESHOLD) {
+      touchY = null;
+      go(index + dir);
+    }
+  }, { passive: true });
+
+  stage.addEventListener("touchend", function () { touchY = null; }, { passive: true });
+
+  /* --- keyboard: always available, and the accessible fallback --- */
+
+  document.addEventListener("keydown", function (e) {
+    if (!modal.hidden || locked) return;
+    if (e.key === "ArrowDown" || e.key === "PageDown") { e.preventDefault(); go(index + 1); }
+    if (e.key === "ArrowUp"   || e.key === "PageUp")   { e.preventDefault(); go(index - 1); }
+    if (e.key === "Home") { e.preventDefault(); go(0, true); }
+    if (e.key === "End")  { e.preventDefault(); go(panes.length - 1); }
+  });
+
+  /* --- nav bar: straight back to the header, no effect ----------- */
+
+  var navTop = document.getElementById("navTop");
+  if (navTop) {
+    navTop.addEventListener("click", function () {
+      if (!modal.hidden) closeModal();
+      if (index === 0) {
+        panes[0].scrollTo({ top: 0, behavior: prefersReduced() ? "auto" : "smooth" });
+      } else {
+        go(0, true);
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------- */
+
+  window.addEventListener("resize", function () {
+    panes.forEach(function (p) { if (p._field) p._field.relayout(); });
+  });
 
   renderSite();
   renderSeasons();
+  FX.attach(document.getElementById("fx"));
+  collectPanes();
+  buildDots();
+  activate(0, 0);
 })();
