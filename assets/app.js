@@ -293,7 +293,7 @@
       done();
     } else {
       sheet.addEventListener("transitionend", done);
-      setTimeout(function () { if (!modal.hidden) done(); }, 420);
+      setTimeout(function () { if (!modal.hidden) done(); }, 520);
     }
 
     if (lastFocused && lastFocused.focus) lastFocused.focus({ preventScroll: true });
