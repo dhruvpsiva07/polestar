@@ -482,6 +482,48 @@ body::before {
     linear-gradient(to top, rgba(6, 7, 11, .9) 0%, rgba(6, 7, 11, .45) 44%, rgba(6, 7, 11, .05) 80%);
 }
 
+/* top-centre close pill — appears only while the arc is open */
+.arc__closepill {
+  position: absolute;
+  top: var(--s3);
+  left: 50%;
+  transform: translateX(-50%) translateY(-6px);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(10, 11, 16, .62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, .16);
+  color: var(--fg);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--t-base) var(--ease), transform var(--t-base) var(--ease);
+}
+
+.arc__closepill svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.arc.is-open .arc__closepill {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
 .arc__title {
   font-family: var(--display);
   font-weight: 700;

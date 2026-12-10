@@ -36,6 +36,7 @@
   }
 
   var ICON_CHEV  = '<svg class="arc__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>';
+  var ICON_X     = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   var ICON_UP    = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 15l6-6 6 6"/></svg>';
 
   function countEpisodes(arc) {
@@ -157,6 +158,16 @@
     cap.appendChild(count);
 
     cover.appendChild(cap);
+
+    /* top-centre close pill, only visible once the arc is open.
+       A span, not a button — it sits inside the head button, which
+       already toggles, and nesting buttons is invalid. */
+    var pill = el("span", "arc__closepill");
+    pill.setAttribute("aria-hidden", "true");
+    pill.appendChild(svg(ICON_X));
+    pill.appendChild(el("span", null, "Close"));
+    cover.appendChild(pill);
+
     head.appendChild(cover);
     box.appendChild(head);
 
