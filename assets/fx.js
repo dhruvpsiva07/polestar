@@ -63,23 +63,31 @@ window.POLESTAR_FX = (function () {
      effect: film strip
      --------------------------------------------------------------- */
 
-  var STEPS = 7;          /* sprocket advances across the whole move */
+  var STEPS = 11;         /* sprocket advances across the whole move */
+  var MECH = 0.34;        /* how much of the motion is stepped vs smooth */
   var HOLE_PITCH = 44;
   var FRAME_PITCH = 132;
+
+  function inOutCubic(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
 
   function drawFilm(p, dir) {
     ctx.clearRect(0, 0, W, H);
 
-    /* travel: band sweeps a full 2H, covering the stage at p = 0.5 */
-    var raw = p < 0.5 ? (0.5 - p) * 2 : -((p - 0.5) * 2);   /* 1 -> 0 -> -1 */
+    /* eased travel: the band sweeps 2H, covering the stage at p = 0.5 */
+    var e = inOutCubic(p);
+    var raw = e < 0.5 ? (0.5 - e) * 2 : -((e - 0.5) * 2);   /* 1 -> 0 -> -1 */
 
-    /* quantise into sprocket steps, with a small overshoot on each —
-       this is the deliberate roughness, not a glitch */
+    /* a hint of sprocket advance blended over the smooth motion,
+       rather than the whole move being quantised */
     var stepped = Math.round(raw * STEPS) / STEPS;
-    var withinStep = Math.abs(raw * STEPS - Math.round(raw * STEPS));
-    var jitter = (1 - withinStep * 2) * 2.2;
+    var pos = raw * (1 - MECH) + stepped * MECH;
 
-    var y = dir > 0 ? stepped * H + jitter : -stepped * H - jitter;
+    var withinStep = Math.abs(raw * STEPS - Math.round(raw * STEPS));
+    var jitter = (1 - withinStep * 2) * 1.1;
+
+    var y = dir > 0 ? pos * H + jitter : -pos * H - jitter;
 
     ctx.save();
     ctx.translate(0, y);
@@ -201,7 +209,7 @@ window.POLESTAR_FX = (function () {
      runner
      --------------------------------------------------------------- */
 
-  var DURATION = { film: 1250, warp: 1150 };
+  var DURATION = { film: 880, warp: 1150 };
 
   function transition(name, dir, onMidpoint) {
     return new Promise(function (resolve) {
