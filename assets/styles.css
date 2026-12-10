@@ -286,19 +286,26 @@ button { font: inherit; color: inherit; }
   to   { transform: translateY(0) scale(1);        opacity: 1; }
 }
 
-.pane.is-out-up   > .pane__inner { animation: paneOutUp   460ms cubic-bezier(.5, 0, .85, .4) both; }
-.pane.is-out-down > .pane__inner { animation: paneOutDown 460ms cubic-bezier(.5, 0, .85, .4) both; }
+.pane.is-out-up   .pane__inner { animation: paneOutUp   460ms cubic-bezier(.5, 0, .85, .4) both; }
+.pane.is-out-down .pane__inner { animation: paneOutDown 460ms cubic-bezier(.5, 0, .85, .4) both; }
 
 /* slight overshoot at the end — the pop as it lands */
-.pane.is-in-below > .pane__inner { animation: paneInBelow 560ms cubic-bezier(.18, .92, .32, 1.1) both; }
-.pane.is-in-above > .pane__inner { animation: paneInAbove 560ms cubic-bezier(.18, .92, .32, 1.1) both; }
+.pane.is-in-below .pane__inner { animation: paneInBelow 560ms cubic-bezier(.18, .92, .32, 1.1) both; }
+.pane.is-in-above .pane__inner { animation: paneInAbove 560ms cubic-bezier(.18, .92, .32, 1.1) both; }
 
 /* ---- display logic A: the header pane --------------------------
    Content is centred, but free to grow taller than the stage and
    scroll inside it. margin:auto rather than align-items:center so
    the top is never clipped once it overflows. */
 
-.pane--header {
+/* The pane holds a still ambient field; the content scrolls in its
+   own layer above it, so the field never slides away with the text. */
+.pane--header { overflow: hidden; }
+
+.hscroll {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
   display: flex;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
@@ -311,7 +318,7 @@ button { font: inherit; color: inherit; }
   padding-block: var(--s5);
 }
 
-.pane--header > .pane__inner { margin: auto; }
+.hscroll > .pane__inner { margin: auto; }
 
 .herobox {
   border: 1px solid var(--line);
@@ -366,6 +373,10 @@ button { font: inherit; color: inherit; }
   display: flex;
   flex-direction: column;
   gap: var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: rgba(255, 255, 255, .02);
+  padding: var(--s4);
 }
 
 .rank__title {
@@ -374,6 +385,7 @@ button { font: inherit; color: inherit; }
   font-size: 19px;
   letter-spacing: -.01em;
   color: var(--fg);
+  text-align: center;
 }
 
 .rank__list {
@@ -977,10 +989,13 @@ button { font: inherit; color: inherit; }
 
 /* mini-arc: a neon dashed box around consecutive episodes that
    belong together inside a sub-arc. It carries no name. */
+/* The box grows outward into the sub-arc's own padding, so the
+   episode numbers and titles stay on the same left edge as every
+   other row and only the dashed line moves. */
 .mini {
   list-style: none;
-  margin: 6px 0;
-  padding: 2px 10px;
+  margin: 6px -11px;
+  padding: 2px 11px;
   border: 1.5px dashed var(--accent);
   border-radius: var(--r-md);
   box-shadow: 0 0 12px -3px rgba(170, 210, 236, .5),

@@ -283,11 +283,18 @@
       slot.appendChild(art);
     }
 
-    var note = document.getElementById("noteFootnote");
-    if (note) note.textContent = (data.rankings || {}).footnote || "";
-
-    var stamp = document.getElementById("lastUpdated");
-    if (stamp && s.lastUpdated) stamp.textContent = s.lastUpdated;
+    /* footnote lines, then the last-updated line. The icon is
+       centred on the block, which lands it on the middle line. */
+    var lines = document.getElementById("noteLines");
+    if (lines) {
+      lines.textContent = "";
+      ((data.rankings || {}).notes || []).forEach(function (t) {
+        lines.appendChild(el("p", "note__line", t));
+      });
+      if (s.lastUpdated) {
+        lines.appendChild(el("p", "note__line", "Last updated " + s.lastUpdated));
+      }
+    }
 
     var handle = document.getElementById("footHandle");
     if (handle && s.instagramHandle) handle.textContent = s.instagramHandle;
@@ -622,13 +629,18 @@
 
   /* --- is the header pane mid-scroll? ---------------------------- */
 
+  function scrollerOf(pane) {
+    return (pane && pane.querySelector(".hscroll")) || pane;
+  }
+
   function headerAtEdge(dir) {
     var pane = panes[index];
     if (!pane || !pane.classList.contains("pane--header")) return true;
-    if (pane.scrollHeight <= pane.clientHeight + 1) return true;
+    var sc = scrollerOf(pane);
+    if (sc.scrollHeight <= sc.clientHeight + 1) return true;
     return dir > 0
-      ? pane.scrollTop + pane.clientHeight >= pane.scrollHeight - 1
-      : pane.scrollTop <= 1;
+      ? sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 1
+      : sc.scrollTop <= 1;
   }
 
   /* --- wheel: needs accumulated intent, not a nudge -------------- */
@@ -700,7 +712,7 @@
     navTop.addEventListener("click", function () {
       if (!modal.hidden) closeModal();
       if (index === 0) {
-        panes[0].scrollTo({ top: 0, behavior: prefersReduced() ? "auto" : "smooth" });
+        scrollerOf(panes[0]).scrollTo({ top: 0, behavior: prefersReduced() ? "auto" : "smooth" });
       } else {
         go(0, true);
       }
@@ -719,6 +731,11 @@
   renderSeasons();
   FX.attach(document.getElementById("fx"));
   collectPanes();
+
+  /* the header pane gets the same ambient field as the seasons */
+  var headerField = panes[0] && panes[0].querySelector(".ascii");
+  if (headerField) panes[0]._field = FX.ascii(headerField, { seed: 0.9, speed: 0.8 });
+
   buildDots();
   activate(0, 0);
 })();

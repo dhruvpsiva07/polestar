@@ -50,7 +50,12 @@ const POLESTAR = {
   },
 
   rankings: {
-    footnote: "Shiro's Opinions",
+    /* footnote lines under the ranking; the last-updated line is
+       added after these automatically */
+    notes: [
+      "Rankings are Shiro's Opinions",
+      "Check my IG reels tab for old vlogs"
+    ],
     /* EXAMPLES — replace with your own categories */
     categories: [
       {
@@ -60,7 +65,7 @@ const POLESTAR = {
           "DAY 54 -",
           "Tampala",
           "Welcome Week",
-          "HackATL Day 2"
+          "HackATL Day 1"
         ]
       },
       {
@@ -238,7 +243,7 @@ const POLESTAR = {
                 "SWOC",
                 "DITL of a MetU Student",
                 { t: "HackATL Day 0", m: "hackatl" },
-                { t: "HackATL Day 2", m: "hackatl" },
+                { t: "HackATL Day 1", m: "hackatl" },
                 "Pre-Finals Happiness"
               ]
             }
