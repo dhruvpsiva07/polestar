@@ -44,7 +44,7 @@ const POLESTAR = {
   site: {
     instagram: "https://www.instagram.com/polestar.vlogs/",
     instagramHandle: "@polestar.vlogs",
-    lastUpdated: "December 2026",
+    lastUpdated: "Dec. 2026",
     /* set to an image path once the Polestar title art exists */
     titleImage: null
   },

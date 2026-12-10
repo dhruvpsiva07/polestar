@@ -283,17 +283,19 @@
       slot.appendChild(art);
     }
 
-    /* footnote lines, then the last-updated line. The icon is
-       centred on the block, which lands it on the middle line. */
+    /* footnote lines. The icon is centred on the block, which with
+       two lines sits it between them. */
     var lines = document.getElementById("noteLines");
     if (lines) {
       lines.textContent = "";
       ((data.rankings || {}).notes || []).forEach(function (t) {
         lines.appendChild(el("p", "note__line", t));
       });
-      if (s.lastUpdated) {
-        lines.appendChild(el("p", "note__line", "Last updated " + s.lastUpdated));
-      }
+    }
+
+    var footStamp = document.getElementById("footStamp");
+    if (footStamp && s.lastUpdated) {
+      footStamp.textContent = "Last Updated " + s.lastUpdated;
     }
 
     var handle = document.getElementById("footHandle");

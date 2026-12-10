@@ -201,8 +201,8 @@ button { font: inherit; color: inherit; }
 .foot__note {
   flex: 0 0 auto;
   color: var(--muted);
-  font-size: 11px;
-  letter-spacing: .1em;
+  font-size: 10px;
+  letter-spacing: .09em;
   text-transform: uppercase;
   font-weight: 600;
 }
@@ -1125,7 +1125,7 @@ button { font: inherit; color: inherit; }
   }
   .modal__bar::before { display: none; }
   .arc { width: clamp(200px, 44%, 280px); }
-  .foot__note { font-size: 12px; }
+  .foot__note { font-size: 11px; }
 }
 
 /* Desktop only: let the bars span the full width so the logo and the
