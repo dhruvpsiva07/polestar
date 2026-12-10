@@ -29,13 +29,13 @@ const POLESTAR = {
       years: "2026",
       blurb: "The graduation countdown and the summer that followed.",
       status: "live",
-      /* Replace with a cover image path later, e.g. cover: "assets/s1-cover.jpg" */
-      cover: null,
+      cover: "assets/s1-cover.webp",
       coverColor: "#2B3A63",
       arcs: [
         {
           id: "s1a1",
           title: "100 Days to Graduation",
+          cover: "assets/arc-s1a1.webp",
           subArcs: [
             {
               title: "The Countdown",
@@ -62,6 +62,7 @@ const POLESTAR = {
         {
           id: "s1a2",
           title: "Arc 2",
+          cover: "assets/arc-s1a2.webp",
           subArcs: [
             {
               title: "Summer",

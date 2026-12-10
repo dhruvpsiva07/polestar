@@ -135,15 +135,32 @@
 
     var total = countEpisodes(arc);
 
-    /* --- top boundary: opens, and closes again when open --------- */
+    /* --- top boundary: the image card. Opens, and closes when open */
     var head = el("button", "arc__head");
     head.type = "button";
     head.setAttribute("aria-expanded", "false");
-    head.appendChild(el("span", "arc__title", arc.title));
+
+    var cover = el("span", "arc__cover");
+    if (arc.coverColor) cover.style.setProperty("--cover", arc.coverColor);
+
+    if (arc.cover) {
+      var img = el("img", "arc__coverimg");
+      img.src = arc.cover;
+      img.alt = "";
+      img.loading = "lazy";
+      img.decoding = "async";
+      cover.appendChild(img);
+    }
+
+    var cap = el("span", "arc__caption");
+    cap.appendChild(el("span", "arc__title", arc.title));
 
     var count = el("span", "arc__count", total + (total === 1 ? " ep" : " eps"));
     count.appendChild(svg(ICON_CHEV));
-    head.appendChild(count);
+    cap.appendChild(count);
+
+    cover.appendChild(cap);
+    head.appendChild(cover);
     box.appendChild(head);
 
     /* --- animated body ------------------------------------------ */
