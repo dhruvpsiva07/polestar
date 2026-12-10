@@ -241,7 +241,7 @@ body::before {
 
 .card__num {
   position: absolute;
-  top: var(--s4);
+  bottom: var(--s4);
   left: var(--s4);
   z-index: 2;
   font-family: var(--display);
@@ -258,11 +258,6 @@ body::before {
   border-radius: 999px;
 }
 
-/* the card half: a plain band, no text by design */
-.card__meta {
-  height: 56px;
-  border-top: 1px solid var(--line-soft);
-}
 
 /* ============================= MODAL ============================= */
 

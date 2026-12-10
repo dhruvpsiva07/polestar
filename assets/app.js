@@ -101,9 +101,6 @@
     cover.appendChild(el("span", "card__num", "Season " + season.number));
     card.appendChild(cover);
 
-    /* the card half: kept as a band, deliberately without text */
-    card.appendChild(el("div", "card__meta"));
-
     card.addEventListener("click", function () { openSeason(season, card); });
 
     sec.appendChild(card);
