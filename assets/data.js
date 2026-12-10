@@ -21,6 +21,18 @@
        m  mini-arc id. Episodes that sit next to each other and share
           an id get a dashed neon outline inside the sub-arc. The id
           is never shown, it only groups them.
+       date  shown as a pill at the bottom of the popover.
+          Falls back to "DATE" while unwritten.
+       top   true marks a top-5-of-the-season episode: a star after
+          the title, number and title in deep blue.
+       collab  a name. Adds a collaborator icon, puts "Collab W/ that
+          name" above a rule in the popover, and turns the number and
+          title orange.
+       nv    true means it is not a vlog: an icon after the title, a
+          NOT A VLOG line above the description, brown number and
+          title, and it is skipped by the episode numbering.
+       num   true forces a number onto an nv episode anyway, for the
+          days a vlog was meant to exist and does not.
 
    status: "live"   -> card opens the arc view
            "soon"   -> card opens a COMING SOON panel
@@ -110,8 +122,10 @@ const POLESTAR = {
             {
               title: "The Countdown",
               episodes: [
-                "DAY 100 -",
-                "DAY 99 -",
+                { t: "DAY 100 -", nv: true, num: true,
+                  d: "I forgot to record this one." },
+                { t: "DAY 99 -", nv: true, num: true,
+                  d: "I forgot to record this one." },
                 "DAY 98 -",
                 "DAY 97 -",
                 "DAY 96 -",
@@ -228,23 +242,35 @@ const POLESTAR = {
             {
               title: "Summer",
               episodes: [
-                { t: "Beginning of Summer", m: "summer" },
-                { t: "Summer in Athens", m: "summer" },
-                { t: "A Dusty Summer", m: "summer" },
-                "gp.k22",
-                "Tampala"
+                { t: "Beginning of Summer", m: "summer",
+                  d: "Enjoyment after Graduation with movies, sleepovers, and fun!" },
+                { t: "Summer in Athens", m: "summer",
+                  d: "Greece Trip" },
+                { t: "A Dusty Summer", m: "summer",
+                  d: "A showcase of all of the Dust Members' Summer Plans." },
+                { t: "gp.k22", nv: true,
+                  d: "A private collection of clips, photos and files. The fall, and the attempted climb back, of a Dust member who stopped turning up after The Worst Day. If you know, you know." },
+                { t: "Tampala", top: true,
+                  d: "Tame Impala Concert" }
               ]
             },
             {
               title: "Fall",
               episodes: [
-                "Welcome Week",
-                "FWOC",
-                "SWOC",
-                "DITL of a MetU Student",
-                { t: "HackATL Day 0", m: "hackatl" },
-                { t: "HackATL Day 1", m: "hackatl" },
-                "Pre-Finals Happiness"
+                { t: "Welcome Week",
+                  d: "Georgia Tech Week of Welcome" },
+                { t: "FWOC",
+                  d: "First Week of College" },
+                { t: "SWOC",
+                  d: "Second Week of College" },
+                { t: "DITL of a MetU Student",
+                  d: "A horrible attempt at larping DC Studios filming \"The People vs. Gorilla Grodd\" on campus" },
+                { t: "HackATL Day 0", m: "hackatl", collab: "Arnav",
+                  d: "Arnav, Varad, and Josh drive to Atlanta for HackATL." },
+                { t: "HackATL Day 1", m: "hackatl",
+                  d: "Dust Meets Apollo Omenka, an up-and-coming rapper from Atlanta." },
+                { t: "Pre-Finals Happiness",
+                  d: "We dont talk about this one." }
               ]
             }
           ]

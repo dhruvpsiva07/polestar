@@ -44,8 +44,11 @@
   /* An episode is a string, or an object carrying a description
      and a mini-arc id. Everything downstream works on this shape. */
   function normEp(ep) {
-    if (typeof ep === "string") return { t: ep, d: "", m: "" };
-    return { t: ep.t || "", d: ep.d || "", m: ep.m || "" };
+    if (typeof ep === "string") ep = { t: ep };
+    return {
+      t: ep.t || "", d: ep.d || "", m: ep.m || "", date: ep.date || "",
+      top: !!ep.top, collab: ep.collab || "", nv: !!ep.nv, num: !!ep.num
+    };
   }
 
   /* title -> where that episode sits, and its running number */
@@ -59,13 +62,14 @@
         (arc.subArcs || []).forEach(function (sub) {
           (sub.episodes || []).forEach(function (raw) {
             var e = normEp(raw);
+            var numbered = !e.nv || e.num === true;
             if (e.t && !epIndex[e.t]) {
               epIndex[e.t] = {
-                num: n, title: e.t, desc: e.d,
+                num: numbered ? n : null, title: e.t, desc: e.d,
                 season: season.title, arc: arc.title, sub: sub.title
               };
             }
-            n++;
+            if (numbered) n++;
           });
         });
       });
@@ -93,6 +97,10 @@
 
   var ICON_CHEV ='<svg class="arc__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>';
   var ICON_X    = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
+  var ICON_STAR    = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4-5.8-3-5.8 3 1.1-6.4L2.6 9.4l6.5-.9z"/></svg>';
+  var ICON_COLLAB  = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.1"/><circle cx="16.6" cy="9" r="2.4"/><path d="M3.4 19.2c0-3.1 2.5-5.1 5.6-5.1s5.6 2 5.6 5.1"/><path d="M16.3 14.4c2.5.2 4.3 2 4.3 4.8"/></svg>';
+  var ICON_NOTVLOG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.8" y="6" width="13.4" height="12" rx="2.4"/><path d="M16.2 10.6l5-2.9v8.6l-5-2.9"/><path d="M3.4 20.6L20.6 3.4"/></svg>';
   var ICON_UP   = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 15l6-6 6 6"/></svg>';
 
   function prefersReduced() {
@@ -110,6 +118,7 @@
   /* ------------------------------------------------------------- */
 
   var pop = null, popArrow = null, popBody = null, popFor = null;
+  var popAt = 0;
 
   function buildPop() {
     pop = el("div", "pop");
@@ -125,11 +134,13 @@
   var GAP = 9;        /* arrow length — the box just touches the trigger */
   var EDGE = 12;      /* keep the box this far off the screen edges */
 
-  function openPop(trigger, text) {
+  function openPop(trigger, content) {
     if (!pop) buildPop();
     if (popFor === trigger) { closePop(); return; }   /* tap again to close */
 
-    popBody.textContent = text;
+    popBody.textContent = "";
+    if (typeof content === "string") popBody.textContent = content;
+    else popBody.appendChild(content);
     popFor = trigger;
     pop.hidden = false;
     pop.classList.remove("is-above", "is-below", "is-in");
@@ -162,6 +173,7 @@
     pop.style.setProperty("--arrow-x", Math.round(ax) + "px");
 
     trigger.setAttribute("aria-expanded", "true");
+    popAt = performance.now();
     requestAnimationFrame(function () { pop.classList.add("is-in"); });
   }
 
@@ -180,20 +192,56 @@
     closePop();
   }, true);
 
-  document.addEventListener("scroll", closePop, true);
+  /* Focusing a part-visible button makes the browser scroll it into
+     view, which would otherwise close the popover the tap just
+     opened. Ignore scrolls for a moment after opening. */
+  document.addEventListener("scroll", function () {
+    if (performance.now() - popAt < 250) return;
+    closePop();
+  }, true);
   window.addEventListener("resize", closePop);
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") closePop();
   });
 
+  /* which colour family and icon an episode gets */
+  function epKind(e) {
+    if (e.nv) return { cls: "ep--nv", icon: ICON_NOTVLOG, label: "Not a vlog" };
+    if (e.collab) return { cls: "ep--collab", icon: ICON_COLLAB, label: "Collaboration" };
+    if (e.top) return { cls: "ep--top", icon: ICON_STAR, label: "Top 5 of the season" };
+    return null;
+  }
+
+  /* the box for an episode in an arc list */
+  function epPopContent(e) {
+    var box = el("div", "pc");
+
+    if (e.collab) {
+      box.appendChild(el("p", "pc__collab", "Collab W/ " + e.collab));
+      box.appendChild(el("hr", "pc__rule"));
+    }
+    if (e.nv) box.appendChild(el("p", "pc__flag", "NOT A VLOG"));
+
+    box.appendChild(el("p", "pc__desc", e.d || "Description"));
+    box.appendChild(el("span", "pc__date", e.date || "DATE"));
+    return box;
+  }
+
   /* turns a title into a button that opens its popover */
-  function epButton(cls, label, textFor) {
+  function epButton(cls, label, contentFor, kind) {
     var b = el("button", cls, label);
     b.type = "button";
     b.setAttribute("aria-expanded", "false");
+    if (kind) {
+      var mark = svg(kind.icon);
+      mark.setAttribute("class", "ep__mark");
+      mark.setAttribute("role", "img");
+      mark.setAttribute("aria-label", kind.label);
+      b.appendChild(mark);
+    }
     b.addEventListener("click", function (e) {
       e.stopPropagation();
-      openPop(b, textFor());
+      openPop(b, contentFor());
     });
     return b;
   }
@@ -421,13 +469,17 @@
           }
         }
 
-        var li = el("li", "ep");
-        li.appendChild(el("span", "ep__n", n));
+        /* a non-vlog takes no number unless it is forced to */
+        var numbered = !e.nv || e.num === true;
+        var kind = epKind(e);
+
+        var li = el("li", "ep" + (kind ? " " + kind.cls : ""));
+        li.appendChild(el("span", "ep__n", numbered ? n : ""));
         li.appendChild(epButton("ep__t", e.t, function () {
-          return e.d || "Description";
-        }));
+          return epPopContent(e);
+        }, kind));
         target.appendChild(li);
-        n++;
+        if (numbered) n++;
       });
 
       panel.appendChild(list);

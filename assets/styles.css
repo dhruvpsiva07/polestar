@@ -20,6 +20,12 @@
   --accent:    #AAD2EC;
   --accent-2:  #F0B86E;
 
+  /* episode kinds. All three sit on a dark surface, so each is the
+     deepest version of its hue that still reads at 13-15px. */
+  --ep-top:    #7490FF;   /* top 5 of the season */
+  --ep-collab: #F2A75C;   /* collaboration */
+  --ep-nv:     #C08E68;   /* not a vlog */
+
   /* type */
   --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
   --body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -987,6 +993,43 @@ button { font: inherit; color: inherit; }
   text-underline-offset: 3px;
 }
 
+/* the icon sits after the title and claims no layout space of its
+   own, so nothing around it shifts to make room */
+.ep__mark {
+  width: 12px;
+  height: 12px;
+  margin-left: 5px;
+  vertical-align: -1px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ep--top .ep__mark { fill: currentColor; stroke-width: 1.2; }
+
+.ep--top .ep__n,
+.ep--top .ep__t {
+  color: var(--ep-top);
+  text-shadow: 0 0 12px rgba(116, 144, 255, .75), 0 0 3px rgba(116, 144, 255, .5);
+  text-decoration-color: rgba(116, 144, 255, .5);
+}
+
+.ep--collab .ep__n,
+.ep--collab .ep__t {
+  color: var(--ep-collab);
+  text-shadow: 0 0 12px rgba(242, 167, 92, .7), 0 0 3px rgba(242, 167, 92, .45);
+  text-decoration-color: rgba(242, 167, 92, .5);
+}
+
+.ep--nv .ep__n,
+.ep--nv .ep__t {
+  color: var(--ep-nv);
+  text-shadow: 0 0 11px rgba(192, 142, 104, .6), 0 0 3px rgba(192, 142, 104, .4);
+  text-decoration-color: rgba(192, 142, 104, .5);
+}
+
 /* mini-arc: a neon dashed box around consecutive episodes that
    belong together inside a sub-arc. It carries no name. */
 /* The box grows outward into the sub-arc's own padding, so the
@@ -1080,6 +1123,50 @@ button { font: inherit; color: inherit; }
 .pop.is-above { transform-origin: var(--arrow-x, 50%) 100%; }
 
 .pop__body { overflow-wrap: anywhere; }
+
+/* --- popover contents -------------------------------------------- */
+
+.pc { display: flex; flex-direction: column; gap: 7px; }
+
+.pc__collab {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: .06em;
+  color: var(--ep-collab);
+}
+
+.pc__rule {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.pc__flag {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: .18em;
+  color: var(--ep-nv);
+}
+
+.pc__desc { color: var(--fg); }
+
+.pc__date {
+  align-self: center;        /* pill centred at the bottom */
+  margin-top: 2px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
 
 /* the arrow touches the trigger it came from */
 .pop__arrow {
