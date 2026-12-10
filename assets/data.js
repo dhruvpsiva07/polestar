@@ -1,0 +1,101 @@
+/* ------------------------------------------------------------------
+   POLESTAR — site content
+   This is the only file you need to edit to add episodes or seasons.
+
+   Structure:
+     seasons[]  -> arcs[]  -> subArcs[]  -> episodes[]
+
+   Episode numbering is automatic and continuous across the whole
+   season: arc 1 ending on ep 10 means arc 2 starts on ep 11.
+   Just list the titles in order.
+
+   status: "live"   -> card opens the arc view
+           "soon"   -> card opens a COMING SOON panel
+   ------------------------------------------------------------------ */
+
+const POLESTAR = {
+  site: {
+    tagline: "A vlog series about building a life worth filming.",
+    instagram: "https://www.instagram.com/polestar.vlogs/",
+    instagramHandle: "@polestar.vlogs",
+    lastUpdated: "December 2026"
+  },
+
+  seasons: [
+    {
+      id: "s1",
+      number: 1,
+      title: "Season One",
+      years: "2026",
+      blurb: "The graduation countdown and the summer that followed.",
+      status: "live",
+      /* Replace with a cover image path later, e.g. cover: "assets/s1-cover.jpg" */
+      cover: null,
+      coverColor: "#2B3A63",
+      arcs: [
+        {
+          id: "s1a1",
+          title: "100 Days to Graduation",
+          subArcs: [
+            {
+              title: "The Countdown",
+              episodes: [
+                "Day 100",
+                "Day 92 — Nothing Happens",
+                "Day 85 — The Long Way Home",
+                "Day 74 — Rooftop",
+                "Day 61 — Everyone Is Busy",
+                "Day 50 — Halfway"
+              ]
+            },
+            {
+              title: "Final Days",
+              episodes: [
+                "Day 30 — Last Normal Week",
+                "Day 14 — Packing Up",
+                "Day 3 — Rehearsal",
+                "Day 0 — Graduation"
+              ]
+            }
+          ]
+        },
+        {
+          id: "s1a2",
+          title: "Arc 2",
+          subArcs: [
+            {
+              title: "Summer",
+              episodes: [
+                "First Week Home",
+                "Shiro Gets a Camera Day",
+                "Nothing To Do in July",
+                "Last Night Before Atlanta"
+              ]
+            },
+            {
+              title: "Fall",
+              episodes: [
+                "Move-In",
+                "Midterms Hit",
+                "The Rapper on the Side of the Road",
+                "Thanksgiving Break"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+
+    {
+      id: "s2",
+      number: 2,
+      title: "Season Two",
+      years: "2027",
+      blurb: "Daily vlogs. A solo arc.",
+      status: "soon",
+      cover: null,
+      coverColor: "#3E2B4F",
+      arcs: []
+    }
+  ]
+};

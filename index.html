@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0B10">
+<title>Polestar</title>
+<meta name="description" content="Polestar — a vlog series by Dhruv Siva. Browse every season, arc and episode.">
+
+<meta property="og:title" content="Polestar">
+<meta property="og:description" content="A vlog series about building a life worth filming.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<a class="skip" href="#seasons">Skip to seasons</a>
+
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="brand" href="#top" aria-label="Polestar — top of page">
+      <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 0.5c.6 5.6 2.4 8.3 6.6 9.3-4.2 1-6 3.7-6.6 9.3-.6-5.6-2.4-8.3-6.6-9.3C9.6 8.8 11.4 6.1 12 .5Z" transform="translate(0,2)"/>
+      </svg>
+      <span class="brand__word">POLESTAR</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#seasons">Seasons</a>
+      <a class="nav__ig" href="https://www.instagram.com/polestar.vlogs/" target="_blank" rel="noopener" aria-label="Polestar on Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="3" y="3" width="18" height="18" rx="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.2" cy="6.8" r="1.2" class="dot"/>
+        </svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <p class="hero__eyebrow">The series</p>
+    <h1 class="hero__title">Polestar</h1>
+    <p class="hero__tagline" id="tagline"></p>
+  </section>
+
+  <section class="seasons" id="seasons" aria-label="Seasons">
+    <div class="sectionhead">
+      <h2>Seasons</h2>
+      <span class="sectionhead__hint">Tap a season</span>
+    </div>
+    <div class="seasons__list" id="seasonList"></div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <a class="foot__ig" id="footIg" href="https://www.instagram.com/polestar.vlogs/" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <rect x="3" y="3" width="18" height="18" rx="5"/>
+      <circle cx="12" cy="12" r="4"/>
+      <circle cx="17.2" cy="6.8" r="1.2" class="dot"/>
+    </svg>
+    <span id="footHandle">@polestar.vlogs</span>
+  </a>
+  <p class="foot__note">For collaborations, bookings and all other inquiries, send a DM.</p>
+  <p class="foot__stamp">Last updated <span id="lastUpdated"></span></p>
+</footer>
+
+<!-- Season modal -->
+<div class="modal" id="modal" hidden>
+  <div class="modal__scrim" data-close></div>
+  <div class="modal__sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal__bar">
+      <div class="modal__heading">
+        <p class="modal__kicker" id="modalKicker"></p>
+        <h2 class="modal__title" id="modalTitle"></h2>
+      </div>
+      <button class="modal__x" type="button" data-close aria-label="Close season">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal__body" id="modalBody"></div>
+  </div>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
