@@ -869,6 +869,14 @@ button { font: inherit; color: inherit; }
   .foot__note { font-size: 12px; }
 }
 
+/* Desktop only: let the bars span the full width so the logo and the
+   footer items sit at the outer edges, instead of being held inside
+   the centred 760px band. Gated on a fine pointer as well as width so
+   no phone picks it up, in any orientation. */
+@media (min-width: 820px) and (pointer: fine) {
+  .nav__inner, .foot { max-width: none; }
+}
+
 @media (hover: hover) and (pointer: fine) {
   .card:hover { border-color: var(--accent); transform: translateY(-2px); }
   .nav__inner:hover { background: rgba(255, 255, 255, .03); }
