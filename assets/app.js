@@ -316,11 +316,8 @@
     panes = [].slice.call(stage.querySelectorAll(".pane"));
   }
 
-  /* which effect covers a given boundary */
-  function effectFor(from, to) {
-    var lo = Math.min(from, to);
-    return lo === 0 ? "film" : "warp";
-  }
+  /* every boundary uses the film roll */
+  function effectFor() { return "film"; }
 
   function buildDots() {
     dotsEl.textContent = "";
@@ -344,13 +341,17 @@
     });
 
     var pane = panes[i];
-    pane.classList.remove("is-in-up", "is-in-down");
+    pane.classList.remove("is-in-below", "is-in-above");
     /* force reflow so the entry animation replays */
     void pane.offsetWidth;
-    if (dir) pane.classList.add(dir > 0 ? "is-in-down" : "is-in-up");
+    if (dir) pane.classList.add(dir > 0 ? "is-in-below" : "is-in-above");
 
     index = i;
     syncDots();
+  }
+
+  function clearMotion(pane) {
+    pane.classList.remove("is-out-up", "is-out-down", "is-in-below", "is-in-above");
   }
 
   function go(to, instant) {
@@ -362,6 +363,7 @@
     locked = true;
 
     if (instant || prefersReduced()) {
+      panes.forEach(clearMotion);
       stage.classList.add("is-fading");
       setTimeout(function () {
         activate(to, 0);
@@ -371,9 +373,17 @@
       return;
     }
 
-    FX.transition(effectFor(index, to), dir, function () {
+    /* the outgoing pane fades as the roll comes in; the incoming one
+       fades up and settles as the roll clears */
+    var from = panes[index];
+    clearMotion(from);
+    void from.offsetWidth;
+    from.classList.add(dir > 0 ? "is-out-up" : "is-out-down");
+
+    FX.transition(effectFor(), dir, function () {
       activate(to, dir);
     }).then(function () {
+      clearMotion(from);
       locked = false;
     });
   }

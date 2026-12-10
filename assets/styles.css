@@ -242,18 +242,37 @@ button { font: inherit; color: inherit; }
   z-index: 2;
 }
 
-/* entry drift, revealed as the effect clears */
-@keyframes paneInDown {
-  from { transform: translateY(26px); opacity: .25; }
-  to   { transform: translateY(0);    opacity: 1; }
+/* --- pane motion, timed against the 950ms film roll ---------------
+   0–475ms   the outgoing pane fades and drifts away as the roll
+             covers the stage
+   475ms     the panes swap, hidden under the roll
+   475ms–    the incoming pane fades up and pops into place as the
+             roll clears */
+
+@keyframes paneOutUp {
+  from { transform: translateY(0) scale(1);          opacity: 1; }
+  to   { transform: translateY(-20px) scale(.972);   opacity: 0; }
 }
-@keyframes paneInUp {
-  from { transform: translateY(-26px); opacity: .25; }
-  to   { transform: translateY(0);     opacity: 1; }
+@keyframes paneOutDown {
+  from { transform: translateY(0) scale(1);          opacity: 1; }
+  to   { transform: translateY(20px) scale(.972);    opacity: 0; }
 }
 
-.pane.is-in-down > .pane__inner { animation: paneInDown 460ms var(--ease) both; }
-.pane.is-in-up   > .pane__inner { animation: paneInUp   460ms var(--ease) both; }
+@keyframes paneInBelow {
+  from { transform: translateY(26px) scale(.955);  opacity: 0; }
+  to   { transform: translateY(0) scale(1);        opacity: 1; }
+}
+@keyframes paneInAbove {
+  from { transform: translateY(-26px) scale(.955); opacity: 0; }
+  to   { transform: translateY(0) scale(1);        opacity: 1; }
+}
+
+.pane.is-out-up   > .pane__inner { animation: paneOutUp   460ms cubic-bezier(.5, 0, .85, .4) both; }
+.pane.is-out-down > .pane__inner { animation: paneOutDown 460ms cubic-bezier(.5, 0, .85, .4) both; }
+
+/* slight overshoot at the end — the pop as it lands */
+.pane.is-in-below > .pane__inner { animation: paneInBelow 560ms cubic-bezier(.18, .92, .32, 1.1) both; }
+.pane.is-in-above > .pane__inner { animation: paneInAbove 560ms cubic-bezier(.18, .92, .32, 1.1) both; }
 
 /* ---- display logic A: the header pane --------------------------
    Content is centred, but free to grow taller than the stage and
@@ -266,15 +285,21 @@ button { font: inherit; color: inherit; }
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
   touch-action: pan-y;
+  /* same side inset as the season panes, so the box and the cards
+     keep the same margins as you roll between them */
+  padding-left: max(34px, calc(env(safe-area-inset-left, 0px) + 20px));
+  padding-right: max(34px, calc(env(safe-area-inset-right, 0px) + 20px));
+  padding-block: var(--s5);
 }
 
-.pane--header > .pane__inner {
-  margin: auto;
-  width: 100%;
-  max-width: var(--maxw);
-  padding-left: var(--gutter);
-  padding-right: var(--gutter-r);
-  padding-block: var(--s7);
+.pane--header > .pane__inner { margin: auto; }
+
+.herobox {
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  background: var(--surface);
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, .8);
+  padding: var(--s7) var(--s6);
   display: flex;
   flex-direction: column;
   gap: var(--s3);

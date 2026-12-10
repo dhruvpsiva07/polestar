@@ -63,8 +63,8 @@ window.POLESTAR_FX = (function () {
      effect: film strip
      --------------------------------------------------------------- */
 
-  var STEPS = 11;         /* sprocket advances across the whole move */
-  var MECH = 0.34;        /* how much of the motion is stepped vs smooth */
+  var STEPS = 14;         /* sprocket advances across the whole move */
+  var MECH = 0.20;        /* how much of the motion is stepped vs smooth */
   var HOLE_PITCH = 44;
   var FRAME_PITCH = 132;
 
@@ -75,31 +75,40 @@ window.POLESTAR_FX = (function () {
   function drawFilm(p, dir) {
     ctx.clearRect(0, 0, W, H);
 
-    /* eased travel: the band sweeps 2H, covering the stage at p = 0.5 */
+    /* The strip is a finite length that rolls fully across and off.
+       It is 1.8 stage-heights tall, so it starts just off one edge,
+       covers the stage at the midpoint, and clears the far edge at
+       the end — the roll-in and roll-out are both visible. */
+    var SH = H * 1.8;
+    var travel = H + SH;
+
     var e = inOutCubic(p);
-    var raw = e < 0.5 ? (0.5 - e) * 2 : -((e - 0.5) * 2);   /* 1 -> 0 -> -1 */
 
     /* a hint of sprocket advance blended over the smooth motion,
        rather than the whole move being quantised */
-    var stepped = Math.round(raw * STEPS) / STEPS;
-    var pos = raw * (1 - MECH) + stepped * MECH;
+    var stepped = Math.round(e * STEPS) / STEPS;
+    var ee = e * (1 - MECH) + stepped * MECH;
 
-    var withinStep = Math.abs(raw * STEPS - Math.round(raw * STEPS));
-    var jitter = (1 - withinStep * 2) * 1.1;
+    var withinStep = Math.abs(e * STEPS - Math.round(e * STEPS));
+    var jitter = (1 - withinStep * 2) * 0.7;
 
-    var y = dir > 0 ? pos * H + jitter : -pos * H - jitter;
+    /* going down: the strip travels upward, and vice versa */
+    var top = dir > 0
+      ? H - ee * travel + jitter
+      : -SH + ee * travel - jitter;
 
     ctx.save();
-    ctx.translate(0, y);
+    ctx.beginPath();
+    ctx.rect(0, top, W, SH);
+    ctx.clip();
 
-    /* the strip itself, drawn tall enough to cover during the sweep */
     ctx.fillStyle = "#07080C";
-    ctx.fillRect(0, -H, W, H * 3);
+    ctx.fillRect(0, top, W, SH);
 
     /* frame dividers */
     ctx.strokeStyle = "rgba(255,255,255,.07)";
     ctx.lineWidth = 2;
-    for (var fy = -H; fy < H * 2; fy += FRAME_PITCH) {
+    for (var fy = top; fy < top + SH; fy += FRAME_PITCH) {
       ctx.beginPath();
       ctx.moveTo(0, fy);
       ctx.lineTo(W, fy);
@@ -109,20 +118,20 @@ window.POLESTAR_FX = (function () {
     /* sprocket holes down both edges */
     var hw = 11, hh = 15, inset = 11;
     ctx.fillStyle = "rgba(235,240,250,.80)";
-    for (var hy = -H; hy < H * 2; hy += HOLE_PITCH) {
+    for (var hy = top + 8; hy < top + SH; hy += HOLE_PITCH) {
       roundRect(inset, hy, hw, hh, 3);
       ctx.fill();
       roundRect(W - inset - hw, hy, hw, hh, 3);
       ctx.fill();
     }
 
-    ctx.restore();
-
     /* grain, so the strip does not read as flat vector art */
     ctx.fillStyle = "rgba(255,255,255,.028)";
     for (var i = 0; i < 26; i++) {
-      ctx.fillRect(Math.random() * W, Math.random() * H, 1.5, 1.5);
+      ctx.fillRect(Math.random() * W, top + Math.random() * SH, 1.5, 1.5);
     }
+
+    ctx.restore();
   }
 
   function roundRect(x, y, w, h, r) {
@@ -209,7 +218,9 @@ window.POLESTAR_FX = (function () {
      runner
      --------------------------------------------------------------- */
 
-  var DURATION = { film: 880, warp: 1150 };
+  /* "warp" is no longer wired to any boundary — the film roll covers
+     every transition now. Kept here so it can be put back later. */
+  var DURATION = { film: 950, warp: 1150 };
 
   function transition(name, dir, onMidpoint) {
     return new Promise(function (resolve) {
