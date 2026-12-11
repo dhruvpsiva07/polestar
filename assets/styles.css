@@ -629,10 +629,11 @@ button { font: inherit; color: inherit; }
   text-align: center;
   font-family: var(--spikes);
   font-weight: 400;
-  font-size: 130px;            /* fallbacks where cqh is unsupported */
-  line-height: 1.62;
-  font-size: 66cqh;
+  font-size: 96px;             /* fallbacks where cqh is unsupported */
+  line-height: 2.2;
+  font-size: 48cqh;
   line-height: 100cqh;
+  letter-spacing: -.02em;
   color: var(--accent);
   pointer-events: none;
   user-select: none;

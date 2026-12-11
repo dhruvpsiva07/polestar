@@ -379,17 +379,16 @@
 
     fillCover(cover, season.cover, "card__coverimg");
 
-    /* the number sits on the cover, knocked out of a dimmed copy of
-       the photo so the image shows through the glyph at full
-       brightness. With no photo there is nothing to knock out, so it
-       falls back to a solid numeral. */
-    var big = el("span", "card__big", String(season.number));
-    big.setAttribute("aria-hidden", "true");
+    /* The season mark is knocked out of a dimmed copy of the photo,
+       so the image shows through the glyphs at full brightness.
+       Without a cover there is nothing to knock out, so the mark is
+       left off entirely and the pill below carries the season. */
     if (season.cover) {
-      big.classList.add("is-knockout");
+      var big = el("span", "card__big is-knockout", "S" + season.number);
+      big.setAttribute("aria-hidden", "true");
       big.style.backgroundImage = "url(" + season.cover + ")";
+      cover.appendChild(big);
     }
-    cover.appendChild(big);
 
     card.appendChild(cover);
     card.addEventListener("click", function () { openSeason(season, card); });
