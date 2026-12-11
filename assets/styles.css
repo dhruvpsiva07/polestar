@@ -432,10 +432,11 @@ button { font: inherit; color: inherit; }
 }
 
 .rank__title {
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: 19px;
-  letter-spacing: -.01em;
+  font-family: var(--vyse);
+  font-weight: 400;
+  font-size: 21px;
+  letter-spacing: .02em;
+  line-height: 1.25;
   color: var(--fg);
   text-align: center;
 }
@@ -814,19 +815,20 @@ button { font: inherit; color: inherit; }
 }
 
 .soon__title {
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: clamp(28px, 10vw, 40px);
+  font-family: var(--vyse);
+  font-weight: 400;
+  font-size: clamp(30px, 11vw, 44px);
   letter-spacing: .04em;
+  line-height: 1.1;
   color: var(--accent-2);
 }
 
 .soon__sub {
-  font-family: var(--display);
-  font-weight: 700;
+  font-family: var(--vyse);
+  font-weight: 400;
   color: var(--muted);
-  font-size: 13px;
-  letter-spacing: .22em;
+  font-size: 15px;
+  letter-spacing: .16em;
 }
 
 /* ---- the small centred variant, for the footnotes --------------- */
