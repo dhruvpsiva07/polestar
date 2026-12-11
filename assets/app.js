@@ -394,10 +394,6 @@
     card.addEventListener("click", function () { openSeason(season, card); });
 
     inner.appendChild(card);
-
-    /* the pill floats just below the card, travelling with it and
-       passing under the modal */
-    inner.appendChild(el("span", "card__num", "Season " + season.number));
     pane.appendChild(inner);
 
     pane._field = FX.ascii(field, { seed: season.number * 2.4, speed: 0.8 });
