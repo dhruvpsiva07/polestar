@@ -15,6 +15,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Vyse";
+  src: url("fonts/Vyse-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   /* colour */
   --bg:        #0A0B10;
@@ -39,6 +47,8 @@
   --body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --spikes: "Spikes", "Bricolage Grotesque", Georgia, serif;
+  /* titles inside the modal only: season, arc, sub-arc */
+  --vyse: "Vyse", "Bricolage Grotesque", Georgia, serif;
 
   /* spacing scale */
   --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px;
@@ -756,7 +766,9 @@ button { font: inherit; color: inherit; }
 .modal__heading { min-width: 0; padding-top: var(--s2); }
 
 .modal__title {
-  font-size: 24px;
+  font-family: var(--vyse);
+  font-weight: 400;
+  font-size: 26px;
   font-weight: 800;
   letter-spacing: -.02em;
 }
@@ -905,10 +917,10 @@ button { font: inherit; color: inherit; }
   -webkit-backdrop-filter: blur(6px);
   border: 1px solid rgba(255, 255, 255, .16);
   color: var(--fg);
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: 11px;
-  letter-spacing: .14em;
+  font-family: var(--vyse);
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: .12em;
   text-transform: uppercase;
   white-space: nowrap;
   opacity: 0;
@@ -927,9 +939,9 @@ button { font: inherit; color: inherit; }
 }
 
 .arc__title {
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: 17px;
+  font-family: var(--vyse);
+  font-weight: 400;
+  font-size: 19px;
   line-height: 1.15;
   letter-spacing: -.01em;
   color: #fff;
@@ -981,10 +993,10 @@ button { font: inherit; color: inherit; }
   background: var(--bg-lift);
   border: 1px solid var(--line);
   color: var(--accent-2);
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: 11px;
-  letter-spacing: .14em;
+  font-family: var(--vyse);
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: .12em;
   text-transform: uppercase;
   padding: 3px 10px;
   border-radius: 999px;
@@ -1104,10 +1116,11 @@ button { font: inherit; color: inherit; }
   border: 0;
   border-top: 1px solid var(--line-soft);
   color: var(--muted);
-  font-size: 12px;
+  font-family: var(--vyse);
+  font-size: 13px;
   letter-spacing: .1em;
   text-transform: uppercase;
-  font-weight: 600;
+  font-weight: 400;
   cursor: pointer;
   transition: background var(--t-micro) var(--ease), color var(--t-micro) var(--ease);
 }
