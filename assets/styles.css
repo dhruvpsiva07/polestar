@@ -871,31 +871,18 @@ button { font: inherit; color: inherit; }
 /* the footnote lines themselves */
 .note {
   display: flex;
-  align-items: center;
-  gap: var(--s3);
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
 }
-
-.note__icon {
-  flex: 0 0 auto;
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.note__icon .note__dot { fill: var(--accent); stroke: none; }
-
-.note__lines { min-width: 0; }
 
 .note__line {
   font-family: var(--vyse);
-  font-size: 11px;
-  line-height: 1.75;
-  letter-spacing: .05em;
+  font-size: 15px;
+  line-height: 1.3;
+  letter-spacing: .03em;
   color: var(--muted);
+  overflow-wrap: anywhere;
 }
 
 /* ============================== ARCS ============================= */

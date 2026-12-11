@@ -522,8 +522,6 @@
     return panel;
   }
 
-  var ICON_INFO = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.2"/><circle class="note__dot" cx="12" cy="7.2" r="1.45"/><path d="M10.6 11.2h1.9v5.6M10.3 16.8h4"/></svg>';
-
   /* The footnote lines live here now, behind the footer info icon.
      Same sheet, same animation, just small and centred. */
   function openInfo(trigger) {
@@ -533,15 +531,12 @@
     modalBody.textContent = "";
 
     var note = el("div", "note");
-    var icon = svg(ICON_INFO);
-    icon.setAttribute("class", "note__icon");
-    note.appendChild(icon);
-
-    var lines = el("div", "note__lines");
     ((data.rankings || {}).notes || []).forEach(function (t) {
-      lines.appendChild(el("p", "note__line", t));
+      note.appendChild(el("p", "note__line", t));
     });
-    note.appendChild(lines);
+    if ((data.site || {}).lastUpdated) {
+      note.appendChild(el("p", "note__line", "Last Updated " + data.site.lastUpdated));
+    }
     modalBody.appendChild(note);
 
     modal.classList.add("is-mini");
