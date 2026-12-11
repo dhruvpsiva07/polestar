@@ -330,20 +330,6 @@
       slot.appendChild(art);
     }
 
-    /* footnote lines. The icon is centred on the block, which with
-       two lines sits it between them. */
-    var lines = document.getElementById("noteLines");
-    if (lines) {
-      lines.textContent = "";
-      ((data.rankings || {}).notes || []).forEach(function (t) {
-        lines.appendChild(el("p", "note__line", t));
-      });
-    }
-
-    var footStamp = document.getElementById("footStamp");
-    if (footStamp && s.lastUpdated) {
-      footStamp.textContent = "Last Updated " + s.lastUpdated;
-    }
 
     if (s.instagram) {
       [].forEach.call(document.querySelectorAll('a[href*="instagram.com"]'), function (a) {
@@ -536,6 +522,41 @@
     return panel;
   }
 
+  var ICON_INFO = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.2"/><circle class="note__dot" cx="12" cy="7.2" r="1.45"/><path d="M10.6 11.2h1.9v5.6M10.3 16.8h4"/></svg>';
+
+  /* The footnote lines live here now, behind the footer info icon.
+     Same sheet, same animation, just small and centred. */
+  function openInfo(trigger) {
+    lastFocused = trigger || document.activeElement;
+
+    modalTitle.textContent = "";
+    modalBody.textContent = "";
+
+    var note = el("div", "note");
+    var icon = svg(ICON_INFO);
+    icon.setAttribute("class", "note__icon");
+    note.appendChild(icon);
+
+    var lines = el("div", "note__lines");
+    ((data.rankings || {}).notes || []).forEach(function (t) {
+      lines.appendChild(el("p", "note__line", t));
+    });
+    note.appendChild(lines);
+    modalBody.appendChild(note);
+
+    modal.classList.add("is-mini");
+    showModal();
+  }
+
+  function showModal() {
+    modal.hidden = false;
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { modal.classList.add("is-open"); });
+    });
+    var x = modal.querySelector(".modal__x");
+    if (x) x.focus({ preventScroll: true });
+  }
+
   function openSeason(season, trigger) {
     lastFocused = trigger || document.activeElement;
 
@@ -556,13 +577,8 @@
       modalBody.appendChild(arcs);
     }
 
-    modal.hidden = false;
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () { modal.classList.add("is-open"); });
-    });
-
-    var x = modal.querySelector(".modal__x");
-    if (x) x.focus({ preventScroll: true });
+    modal.classList.remove("is-mini");
+    showModal();
   }
 
   function closeModal() {
@@ -571,6 +587,7 @@
 
     var done = function () {
       modal.hidden = true;
+      modal.classList.remove("is-mini");
       modalBody.textContent = "";
       sheet.removeEventListener("transitionend", done);
     };
@@ -765,6 +782,11 @@
   });
 
   /* --- nav bar: straight back to the header, no effect ----------- */
+
+  var footInfo = document.getElementById("footInfo");
+  if (footInfo) {
+    footInfo.addEventListener("click", function () { openInfo(footInfo); });
+  }
 
   var navTop = document.getElementById("navTop");
   if (navTop) {
