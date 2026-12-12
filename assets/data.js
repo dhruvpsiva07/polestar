@@ -189,10 +189,10 @@ const POLESTAR = {
                 { t: "DAY 66", date: "MAR 24, 2026" },
                 { t: "DAY 65", date: "MAR 25, 2026" },
                 { t: "DAY 64", date: "MAR 26, 2026" },
-                { t: "DAY 63", date: "MAR 27, 2026" },
+                { t: "DAY 63", date: "MAR 27, 2026", top: true },
                 { t: "DAY 62", date: "MAR 28, 2026" },
                 { t: "DAY 61", date: "MAR 29, 2026" },
-                { t: "DAY 60", date: "MAR 30, 2026" },
+                { t: "DAY 60", date: "MAR 30, 2026", top: true },
                 { t: "DAY 59", date: "MAR 31, 2026" }
               ]
             },
