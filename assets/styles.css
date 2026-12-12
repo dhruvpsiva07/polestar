@@ -1056,8 +1056,11 @@ button { font: inherit; color: inherit; }
 
 .eps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 
+/* a fixed first column, so a row with no number lines up with the
+   numbered ones instead of sliding under them */
 .ep {
-  display: flex;
+  display: grid;
+  grid-template-columns: 3.4ch 1fr;
   align-items: baseline;
   gap: var(--s3);
   padding: 9px 0;
@@ -1065,16 +1068,11 @@ button { font: inherit; color: inherit; }
 }
 
 .ep__n {
-  flex: 0 0 auto;
   font-family: var(--display);
   font-weight: 700;
   font-size: 13px;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
-  min-width: 2ch;
-  text-decoration: underline;
-  text-decoration-color: rgba(170, 210, 236, .45);
-  text-underline-offset: 3px;
 }
 
 /* the icon sits after the title and claims no layout space of its
@@ -1096,21 +1094,18 @@ button { font: inherit; color: inherit; }
 .ep--top .ep__n,
 .ep--top .ep__t {
   color: var(--ep-top);
-  text-shadow: 0 0 12px rgba(116, 144, 255, .75), 0 0 3px rgba(116, 144, 255, .5);
   text-decoration-color: rgba(116, 144, 255, .5);
 }
 
 .ep--collab .ep__n,
 .ep--collab .ep__t {
   color: var(--ep-collab);
-  text-shadow: 0 0 12px rgba(242, 167, 92, .7), 0 0 3px rgba(242, 167, 92, .45);
   text-decoration-color: rgba(242, 167, 92, .5);
 }
 
 .ep--nv .ep__n,
 .ep--nv .ep__t {
   color: var(--ep-nv);
-  text-shadow: 0 0 11px rgba(192, 142, 104, .6), 0 0 3px rgba(192, 142, 104, .4);
   text-decoration-color: rgba(192, 142, 104, .5);
 }
 
@@ -1121,12 +1116,11 @@ button { font: inherit; color: inherit; }
    other row and only the dashed line moves. */
 .mini {
   list-style: none;
-  margin: 6px -11px;
+  margin: 6px -12.5px;   /* 11px padding + 1.5px border, so rows inside
+                            land on the same left edge as rows outside */
   padding: 2px 11px;
   border: 1.5px dashed var(--accent);
   border-radius: var(--r-md);
-  box-shadow: 0 0 12px -3px rgba(170, 210, 236, .5),
-              inset 0 0 12px -5px rgba(170, 210, 236, .45);
 }
 
 .eps--mini {
@@ -1195,8 +1189,7 @@ button { font: inherit; color: inherit; }
   color: var(--fg);
   font-size: 13px;
   line-height: 1.45;
-  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, .95),
-              0 0 20px -6px rgba(170, 210, 236, .35);
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, .95);
   opacity: 0;
   transform: scale(.96);
   transform-origin: var(--arrow-x, 50%) 0;
