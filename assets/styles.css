@@ -1090,7 +1090,11 @@ button { font: inherit; color: inherit; }
   stroke-linejoin: round;
 }
 
-.ep--top .ep__mark { fill: currentColor; stroke-width: 1.2; }
+.ep--top .ep__mark--top { fill: currentColor; stroke-width: 1.2; }
+.ep__mark--top { fill: currentColor; stroke-width: 1.2; color: var(--ep-top); }
+.ep__mark--collab { color: var(--ep-collab); }
+.ep__mark--nv { color: var(--ep-nv); }
+.ep__mark--lost { color: var(--ep-lost); }
 
 .ep--top .ep__n,
 .ep--top .ep__t {

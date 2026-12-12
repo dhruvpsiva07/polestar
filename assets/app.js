@@ -210,10 +210,10 @@
      order decides the colour. */
   function epKinds(e) {
     var out = [];
-    if (e.lost) out.push({ cls: "ep--lost", icon: ICON_LOST, label: "Lost video" });
-    if (e.nv) out.push({ cls: "ep--nv", icon: ICON_NOTVLOG, label: "Not a vlog" });
-    if (e.collab) out.push({ cls: "ep--collab", icon: ICON_COLLAB, label: "Collaboration" });
-    if (e.top) out.push({ cls: "ep--top", icon: ICON_STAR, label: "Top 5 of the season" });
+    if (e.lost) out.push({ cls: "ep--lost", mark: "ep__mark--lost", icon: ICON_LOST, label: "Lost video" });
+    if (e.nv) out.push({ cls: "ep--nv", mark: "ep__mark--nv", icon: ICON_NOTVLOG, label: "Not a vlog" });
+    if (e.collab) out.push({ cls: "ep--collab", mark: "ep__mark--collab", icon: ICON_COLLAB, label: "Collaboration" });
+    if (e.top) out.push({ cls: "ep--top", mark: "ep__mark--top", icon: ICON_STAR, label: "Favourite of the sub-arc" });
     return out;
   }
 
@@ -240,7 +240,9 @@
     b.setAttribute("aria-expanded", "false");
     (kinds || []).forEach(function (k) {
       var mark = svg(k.icon);
-      mark.setAttribute("class", "ep__mark");
+      /* each icon keeps its own colour, so a favourite stays a blue
+         star even on a row the collab colour has claimed */
+      mark.setAttribute("class", "ep__mark " + k.mark);
       mark.setAttribute("role", "img");
       mark.setAttribute("aria-label", k.label);
       b.appendChild(mark);
