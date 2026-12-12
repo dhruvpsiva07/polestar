@@ -47,7 +47,8 @@
     if (typeof ep === "string") ep = { t: ep };
     return {
       t: ep.t || "", d: ep.d || "", m: ep.m || "", date: ep.date || "",
-      top: !!ep.top, collab: ep.collab || "", nv: !!ep.nv, num: !!ep.num
+      top: !!ep.top, collab: ep.collab || "", nv: !!ep.nv, num: !!ep.num,
+      lost: !!ep.lost
     };
   }
 
@@ -99,6 +100,7 @@
 
   var ICON_STAR    = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4-5.8-3-5.8 3 1.1-6.4L2.6 9.4l6.5-.9z"/></svg>';
   var ICON_COLLAB  = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.1"/><circle cx="16.6" cy="9" r="2.4"/><path d="M3.4 19.2c0-3.1 2.5-5.1 5.6-5.1s5.6 2 5.6 5.1"/><path d="M16.3 14.4c2.5.2 4.3 2 4.3 4.8"/></svg>';
+  var ICON_LOST    = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.2a9.2 9.2 0 1 1 9.2-9.2 7.2 7.2 0 0 1-7.2 7.2 5.3 5.3 0 0 1-5.3-5.3 3.5 3.5 0 0 1 3.5-3.5 2 2 0 0 1 2 2"/></svg>';
   var ICON_NOTVLOG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.8" y="6" width="13.4" height="12" rx="2.4"/><path d="M16.2 10.6l5-2.9v8.6l-5-2.9"/><path d="M3.4 20.6L20.6 3.4"/></svg>';
   var ICON_UP   = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 15l6-6 6 6"/></svg>';
 
@@ -203,12 +205,16 @@
     if (e.key === "Escape") closePop();
   });
 
-  /* which colour family and icon an episode gets */
-  function epKind(e) {
-    if (e.nv) return { cls: "ep--nv", icon: ICON_NOTVLOG, label: "Not a vlog" };
-    if (e.collab) return { cls: "ep--collab", icon: ICON_COLLAB, label: "Collaboration" };
-    if (e.top) return { cls: "ep--top", icon: ICON_STAR, label: "Top 5 of the season" };
-    return null;
+  /* An episode can be several things at once — Day 6 is a collab
+     and a lost video. Every mark gets an icon; the first one in this
+     order decides the colour. */
+  function epKinds(e) {
+    var out = [];
+    if (e.lost) out.push({ cls: "ep--lost", icon: ICON_LOST, label: "Lost video" });
+    if (e.nv) out.push({ cls: "ep--nv", icon: ICON_NOTVLOG, label: "Not a vlog" });
+    if (e.collab) out.push({ cls: "ep--collab", icon: ICON_COLLAB, label: "Collaboration" });
+    if (e.top) out.push({ cls: "ep--top", icon: ICON_STAR, label: "Top 5 of the season" });
+    return out;
   }
 
   /* the box for an episode in an arc list */
@@ -219,6 +225,7 @@
       box.appendChild(el("p", "pc__collab", "Collab W/ " + e.collab));
       box.appendChild(el("hr", "pc__rule"));
     }
+    if (e.lost) box.appendChild(el("p", "pc__flag pc__flag--lost", "LOST VIDEO"));
     if (e.nv) box.appendChild(el("p", "pc__flag", "NOT A VLOG"));
 
     box.appendChild(el("p", "pc__desc", e.d || "Description"));
@@ -227,17 +234,17 @@
   }
 
   /* turns a title into a button that opens its popover */
-  function epButton(cls, label, contentFor, kind) {
+  function epButton(cls, label, contentFor, kinds) {
     var b = el("button", cls, label);
     b.type = "button";
     b.setAttribute("aria-expanded", "false");
-    if (kind) {
-      var mark = svg(kind.icon);
+    (kinds || []).forEach(function (k) {
+      var mark = svg(k.icon);
       mark.setAttribute("class", "ep__mark");
       mark.setAttribute("role", "img");
-      mark.setAttribute("aria-label", kind.label);
+      mark.setAttribute("aria-label", k.label);
       b.appendChild(mark);
-    }
+    });
     b.addEventListener("click", function (e) {
       e.stopPropagation();
       openPop(b, contentFor());
@@ -462,13 +469,13 @@
 
         /* a non-vlog takes no number unless it is forced to */
         var numbered = !e.nv || e.num === true;
-        var kind = epKind(e);
+        var kinds = epKinds(e);
 
-        var li = el("li", "ep" + (kind ? " " + kind.cls : ""));
+        var li = el("li", "ep" + (kinds.length ? " " + kinds[0].cls : ""));
         li.appendChild(el("span", "ep__n", numbered ? n : ""));
         li.appendChild(epButton("ep__t", e.t, function () {
           return epPopContent(e);
-        }, kind));
+        }, kinds));
         target.appendChild(li);
         if (numbered) n++;
       });

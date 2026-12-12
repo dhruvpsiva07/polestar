@@ -48,6 +48,7 @@
   --ep-top:    #7490FF;   /* top 5 of the season */
   --ep-collab: #F2A75C;   /* collaboration */
   --ep-nv:     #C08E68;   /* not a vlog */
+  --ep-lost:   #C98BE0;   /* lost footage */
 
   /* type */
   --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
@@ -1103,6 +1104,12 @@ button { font: inherit; color: inherit; }
   text-decoration-color: rgba(242, 167, 92, .5);
 }
 
+.ep--lost .ep__n,
+.ep--lost .ep__t {
+  color: var(--ep-lost);
+  text-decoration-color: rgba(201, 139, 224, .5);
+}
+
 .ep--nv .ep__n,
 .ep--nv .ep__t {
   color: var(--ep-nv);
@@ -1227,6 +1234,8 @@ button { font: inherit; color: inherit; }
   letter-spacing: .18em;
   color: var(--ep-nv);
 }
+
+.pc__flag--lost { color: var(--ep-lost); }
 
 .pc__desc { color: var(--fg); }
 

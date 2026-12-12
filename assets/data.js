@@ -28,6 +28,9 @@
        collab  a name. Adds a collaborator icon, puts "Collab W/ that
           name" above a rule in the popover, and turns the number and
           title orange.
+       lost  true means the footage is lost: its own icon, a LOST
+          VIDEO line in the popover, and its own colour. Can be set
+          alongside collab.
        nv    true means it is not a vlog: an icon after the title, a
           NOT A VLOG line above the description, brown number and
           title, and it is skipped by the episode numbering.
@@ -97,7 +100,7 @@ const POLESTAR = {
           "FWOC",
           "SWOC",
           "DITL of a MetU Student",
-          "Pre-Finals Happiness"
+          "Pre-Finals"
         ]
       }
     ]
@@ -139,14 +142,14 @@ const POLESTAR = {
                 { t: "DAY 93", date: "FEB 25, 2026" },
                 { t: "DAY 92", date: "FEB 26, 2026" },
                 { t: "DAY 91", date: "FEB 27, 2026" },
-                { t: "DAY 90", date: "FEB 28, 2026" }
+                { t: "DAY 90", date: "FEB 28, 2026", collab: "Nevan" }
               ]
             },
             {
               title: "Project K",
               episodes: [
-                { t: "DAY 89", date: "MAR 1, 2026", m: "projectk" },
-                { t: "DAY 88", date: "MAR 2, 2026", m: "projectk" },
+                { t: "DAY 89", date: "MAR 1, 2026", m: "projectk", collab: "Nithin" },
+                { t: "DAY 88", date: "MAR 2, 2026", m: "projectk", collab: "Nithin" },
                 { t: "DAY 87", date: "MAR 3, 2026", m: "projectk" },
                 { t: "DAY 86", date: "MAR 4, 2026", m: "projectk" },
                 { t: "DAY 85", date: "MAR 5, 2026", m: "projectk" },
@@ -162,7 +165,7 @@ const POLESTAR = {
                 { t: "DAY 80", date: "MAR 10, 2026" },
                 { t: "DAY 79", date: "MAR 11, 2026" },
                 { t: "DAY 78", date: "MAR 12, 2026" },
-                { t: "DAY 77", date: "MAR 13, 2026" }
+                { t: "DAY 77", date: "MAR 13, 2026", collab: "Nevan" }
               ]
             },
             {
@@ -177,7 +180,7 @@ const POLESTAR = {
                 { t: "DAY 70", date: "MAR 20, 2026" },
                 { t: "DAY 69", date: "MAR 21, 2026" },
                 { t: "DAY 68", date: "MAR 22, 2026" },
-                { t: "DAY 67", date: "MAR 23, 2026" }
+                { t: "DAY 67", date: "MAR 23, 2026", collab: "Dust" }
               ]
             },
             {
@@ -206,7 +209,7 @@ const POLESTAR = {
                 { t: "DAY 51", date: "APR 8, 2026" },
                 { t: "DAY 50", date: "APR 9, 2026" },
                 { t: "DAY 49", date: "APR 10, 2026" },
-                { t: "DAY 48", date: "APR 11, 2026" },
+                { t: "DAY 48", date: "APR 11, 2026", collab: "Dust" },
                 { t: "DAY 47", date: "APR 12, 2026" },
                 { t: "DAY 46", date: "APR 13, 2026" },
                 { t: "DAY 45", date: "APR 14, 2026" },
@@ -255,11 +258,11 @@ const POLESTAR = {
                 { t: "DAY 12", date: "MAY 17, 2026" },
                 { t: "DAY 11", date: "MAY 18, 2026" },
                 { t: "DAY 10", date: "MAY 19, 2026" },
-                { t: "DAY 9", date: "MAY 20, 2026" },
+                { t: "DAY 9", date: "MAY 20, 2026", collab: "Nevan" },
                 { t: "DAY 8", date: "MAY 21, 2026" },
                 { t: "DAY 7", date: "MAY 22, 2026" },
-                { t: "DAY 6", date: "MAY 23, 2026", m: "dbg" },
-                { t: "DAY 5", date: "MAY 24, 2026", m: "dbg" },
+                { t: "DAY 6", date: "MAY 23, 2026", m: "dbg", collab: "Parnraj", lost: true },
+                { t: "DAY 5", date: "MAY 24, 2026", m: "dbg", collab: "Parnraj" },
                 { t: "DAY 4", date: "MAY 25, 2026" },
                 { t: "DAY 3", date: "MAY 26, 2026" },
                 { t: "DAY 2", date: "MAY 27, 2026" },
@@ -281,11 +284,11 @@ const POLESTAR = {
                   d: "Enjoyment after Graduation with movies, sleepovers, and fun!" },
                 { t: "Summer in Athens", m: "summer",
                   d: "Greece Trip" },
-                { t: "A Dusty Summer", m: "summer",
+                { t: "A Dusty Summer", m: "summer", collab: "Dust",
                   d: "A showcase of all of the Dust Members' Summer Plans." },
                 { t: "gp.k22", nv: true,
                   d: "A private collection of clips, photos and files. The fall, and the attempted climb back, of a Dust member who stopped turning up after The Worst Day. If you know, you know." },
-                { t: "Tampala", top: true,
+                { t: "Tampala", top: true, collab: "Santi",
                   d: "Tame Impala Concert" }
               ]
             },
@@ -302,9 +305,9 @@ const POLESTAR = {
                   d: "A horrible attempt at larping DC Studios filming \"The People vs. Gorilla Grodd\" on campus" },
                 { t: "HackATL Day 0", m: "hackatl", collab: "Arnav",
                   d: "Arnav, Varad, and Josh drive to Atlanta for HackATL." },
-                { t: "HackATL Day 1", m: "hackatl",
+                { t: "HackATL Day 1", m: "hackatl", collab: "Apollo Omenka",
                   d: "Dust Meets Apollo Omenka, an up-and-coming rapper from Atlanta." },
-                { t: "Pre-Finals Happiness",
+                { t: "Pre-Finals", collab: "Rishab",
                   d: "We dont talk about this one." }
               ]
             }
