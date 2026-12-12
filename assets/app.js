@@ -548,7 +548,9 @@
       note.appendChild(el("p", "note__line", t));
     });
     if ((data.site || {}).lastUpdated) {
-      note.appendChild(el("p", "note__line", "Last Updated " + data.site.lastUpdated));
+      var stamp = "Last Updated " + data.site.lastUpdated;
+      if (data.site.build) stamp += "  ·  Build " + data.site.build;
+      note.appendChild(el("p", "note__line", stamp));
     }
     modalBody.appendChild(note);
 

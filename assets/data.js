@@ -60,6 +60,9 @@ const POLESTAR = {
     instagram: "https://www.instagram.com/polestar.vlogs/",
     instagramHandle: "@polestar.vlogs",
     lastUpdated: "Dec. 2026",
+    /* bumped with every deploy; shown in the info modal so you can
+       tell at a glance whether a phone is on the latest copy */
+    build: 37,
     /* set to an image path once the Polestar title art exists */
     titleImage: null
   },
@@ -301,7 +304,7 @@ const POLESTAR = {
                   d: "First Week of College" },
                 { t: "SWOC",
                   d: "Second Week of College" },
-                { t: "DITL of a MetU Student",
+                { t: "DITL of a MetU Student", top: true,
                   d: "A horrible attempt at larping DC Studios filming \"The People vs. Gorilla Grodd\" on campus" },
                 { t: "HackATL Day 0", m: "hackatl", collab: "Arnav",
                   d: "Arnav, Varad, and Josh drive to Atlanta for HackATL." },
